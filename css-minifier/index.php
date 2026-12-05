@@ -78,7 +78,7 @@ HTML
 <ul>
   <li><strong>Keep the original.</strong> Edit the readable file and minify a copy. This tool does not create source maps; build tools can write a <code>.map</code> file so that DevTools shows your original lines instead of one long line.</li>
   <li><strong>License comments disappear too.</strong> Comments starting with <code>/*!</code> are removed like any other. If a license requires the notice, add it back by hand.</li>
-  <li><strong>Space before a colon.</strong> If you write <code>color : #fff</code>, the space before the colon stays (<code>a{color :#fff}</code>), because removing it would break selectors such as <code>div :first-child</code>. Write declarations without that space to save the byte.</li>
+  <li><strong>Space before a colon.</strong> In declarations the space goes: <code>color : #fff</code> becomes <code>color:#fff</code>. In selectors it stays, because <code>div :first-child</code> (any first child inside a div) means something else than <code>div:first-child</code>.</li>
 </ul>
 HTML
     ]

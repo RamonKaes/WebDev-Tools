@@ -22,6 +22,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) · Versioning: 
   in the sidebar and appear as links in the parent's home card footer.
 
 ### 🐛 Fixed
+- **CSS minifier** – removes the space before a colon in declarations
+  (`color : #fff` → `color:#fff`); selectors such as `a :hover` keep it.
+- **Page size** – tool pages sent the full translation data (~80 KB) twice;
+  the footer now skips its fallback copy when the head already has it.
 - **Code formatter** – SQL minify no longer changes string literals, CSS minify
   keeps strings intact and drops needless spaces, and HTML custom elements with
   a hyphen no longer break the indentation.

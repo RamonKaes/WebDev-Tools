@@ -186,6 +186,11 @@ $ogImageUrl = $baseUrlEscaped . BASE_PATH . '/assets/img/webdev-tools.png';
     window.BUILD_HASH = '<?= $buildHash ?>';
     window.APP_BASE_PATH = '<?= BASE_PATH ?>';
   </script>
+  <?php
+  if (!defined('I18N_INLINED')) {
+      define('I18N_INLINED', true);
+  }
+  ?>
 </head>
 <body class="error-page">
   <script src="<?= $assetPrefix ?>assets/js/theme-init.js"></script>

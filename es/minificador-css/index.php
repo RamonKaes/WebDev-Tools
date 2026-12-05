@@ -78,7 +78,7 @@ HTML
 <ul>
   <li><strong>Guarda el original.</strong> Edita el archivo legible y minifica una copia. Esta herramienta no genera source maps; las herramientas de build pueden escribir un archivo <code>.map</code> para que las DevTools muestren tus líneas originales en lugar de una sola línea larga.</li>
   <li><strong>Los comentarios de licencia también desaparecen.</strong> Los comentarios que empiezan por <code>/*!</code> se eliminan como los demás. Si una licencia exige el aviso, vuelve a añadirlo a mano.</li>
-  <li><strong>Espacio antes de los dos puntos.</strong> Si escribes <code>color : #fff</code>, el espacio antes de los dos puntos se queda (<code>a{color :#fff}</code>), porque quitarlo rompería selectores como <code>div :first-child</code>. Escribe las declaraciones sin ese espacio y te ahorras el byte.</li>
+  <li><strong>Espacio antes de los dos puntos.</strong> En las declaraciones desaparece: <code>color : #fff</code> pasa a <code>color:#fff</code>. En los selectores se queda, porque <code>div :first-child</code> (cualquier primer hijo dentro de un div) no significa lo mismo que <code>div:first-child</code>.</li>
 </ul>
 HTML
     ]

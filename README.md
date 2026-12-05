@@ -8,6 +8,7 @@
 [![Languages](https://img.shields.io/badge/languages-6-orange.svg)](#internationalization)
 [![Tools](https://img.shields.io/badge/tools-20-success.svg)](#%EF%B8%8F-available-tools)
 [![CI](https://github.com/RamonKaes/WebDev-Tools/actions/workflows/ci.yml/badge.svg)](https://github.com/RamonKaes/WebDev-Tools/actions/workflows/ci.yml)
+[![Questions? Ask on easyQ](https://easyq.info/badge.svg)](https://easyq.info/projects/ramonkaes-webdev-tools)
 
 ### **Privacy-First Developer Utilities for Modern Web Development**
 

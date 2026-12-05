@@ -35,6 +35,11 @@ HTML;
 
 $usefulResources = [
     [
+        'url' => 'https://de.wikipedia.org/wiki/Unicode',
+        'title' => 'Wikipedia: Unicode',
+        'description' => 'Einsteigerfreundliche Einführung in Unicode und Zeichenkodierung'
+    ],
+    [
         'url' => 'https://html.spec.whatwg.org/multipage/named-characters.html',
         'title' => 'WHATWG HTML Named Character References',
         'description' => 'Offizielle HTML-Spezifikation für benannte Zeichenreferenzen'

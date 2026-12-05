@@ -19,6 +19,15 @@ $features = [
     'Copy and download support'
 ];
 
+$customNoticeContent = <<<HTML
+<h2 class="h6 fw-semibold alert-heading mb-3"><i class="bi bi-info-circle me-2"></i>Formatting Options</h2>
+<ul class="mb-0">
+  <li>Beautify: makes code readable with proper indentation and line breaks</li>
+  <li>Minify: strips unnecessary whitespace to shrink the file</li>
+  <li>Indentation: choose between 2 spaces, 4 spaces or tabs</li>
+</ul>
+HTML;
+
 $additionalSections = [
     [
         'title' => 'Common Use Cases',

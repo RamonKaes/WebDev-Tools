@@ -32,6 +32,11 @@ $features = [
 
 $usefulResources = [
     [
+        'url' => 'https://fr.wikipedia.org/wiki/Unicode',
+        'title' => 'Wikipedia: Unicode',
+        'description' => 'Introduction accessible à Unicode et au codage des caractères'
+    ],
+    [
         'url' => 'https://html.spec.whatwg.org/multipage/named-characters.html',
         'title' => 'Références de caractères nommés WHATWG HTML',
         'description' => 'Spécification HTML officielle des entités de caractères nommées'

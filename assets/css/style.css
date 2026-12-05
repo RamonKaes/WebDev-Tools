@@ -807,3 +807,17 @@ button:active:not(:disabled) {
   position: relative;
   z-index: 2;
 }
+
+/* WCAG 2.5.8: links at least 24px tall */
+.tool-card-aliases a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+
+/* Code examples in page text wrap instead of scrolling, so no part of
+   them is out of reach for keyboard users (axe scrollable-region-focusable) */
+pre.bg-body-secondary {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -80,7 +80,7 @@
           if (index > 0) line = '<' + line;
           if (index < lines.length - 1) line = line + '>';
 
-          const tagName = (line.match(/^<\/?([a-zA-Z][a-zA-Z0-9]*)/i) || [])[1]?.toLowerCase();
+          const tagName = (line.match(/^<\/?([a-zA-Z][a-zA-Z0-9-]*)/i) || [])[1]?.toLowerCase();
           const isVoid = voidElements.has(tagName);
           const isClosingTag = /^<\//.test(line);
           const isSelfClosing = /\/>$/.test(line);
@@ -163,17 +163,30 @@
        * @returns {string} - Minified CSS
        */
       minify: (code) => {
-        // Strip comments first, then collapse whitespace around structural tokens.
-        // The colon replacement is intentionally omitted because it would corrupt
-        // string values (e.g. content: "a: b") without a full CSS tokenizer.
-        return code
-          .replace(/\/\*[\s\S]*?\*\//g, '')
+        // Comments, quoted strings and the CSS between them are read in order.
+        // Strings are copied unchanged, so content: "a: b" keeps its spaces;
+        // only the CSS outside them is compacted.
+        const compact = (css) => css
           .replace(/\s+/g, ' ')
-          .replace(/\s*{\s*/g, '{')
-          .replace(/\s*}\s*/g, '}')
-          .replace(/\s*;\s*/g, ';')
-          .replace(/\s*,\s*/g, ',')
-          .trim();
+          .replace(/\s*([{};,>~])\s*/g, '$1')
+          .replace(/([:(])\s+/g, '$1')
+          .replace(/\s+\)/g, ')');
+        const tokens = code.match(/\/\*[\s\S]*?(?:\*\/|$)|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[^"'/]+|["'/]/g) || [];
+        let out = '';
+        let css = '';
+        for (const token of tokens) {
+          if (token.startsWith('/*')) {
+            css += ' ';
+          } else if (token.length > 1 && (token[0] === '"' || token[0] === "'")) {
+            out += compact(css) + token;
+            css = '';
+          } else {
+            css += token;
+          }
+        }
+        out += compact(css);
+        // The last declaration in a block needs no semicolon
+        return out.replace(/;}/g, '}').trim();
       }
     },
 
@@ -330,15 +343,27 @@
       /**
        * Minify SQL code by removing comments and whitespace
        *
+       * Works on the tokens of the beautifier, so quoted strings and
+       * identifiers keep their content: '--', '/*' and repeated spaces inside
+       * them are not touched.
+       *
        * @param {string} code - SQL code to minify
        * @returns {string} - Minified SQL
        */
       minify: (code) => {
-        return code
-          .replace(/\/\*[\s\S]*?\*\//g, '')
-          .replace(/--.*$/gm, '')
-          .replace(/\s+/g, ' ')
-          .trim();
+        let out = '';
+        let separate = false;
+        for (const token of tokenizeSql(code)) {
+          if (token.type === 'lineComment' || token.type === 'blockComment') {
+            // A removed comment still separates the tokens around it
+            separate = true;
+            continue;
+          }
+          if (out && (token.spaceBefore || separate)) out += ' ';
+          out += token.value;
+          separate = false;
+        }
+        return out;
       }
     }
   };
@@ -587,7 +612,12 @@
       // no-op
     },
 
-    open: function (container) {
+    /**
+     * @param {HTMLElement} container - Container element to render the tool
+     * @param {Object} [options] - Options from the tool loader
+     * @param {Object} [options.preset] - Starting state of an alias page, e.g. { language: 'sql', mode: 'beautify' }
+     */
+    open: function (container, options = {}) {
       const t = (key, params) => {
         if (window.i18n && typeof window.i18n.t === 'function') {
           return window.i18n.t(key, params);
@@ -867,6 +897,17 @@
       indentSelect.addEventListener('change', handleAutoFormat);
       modeBeautify.addEventListener('change', handleAutoFormat);
       modeMinify.addEventListener('change', handleAutoFormat);
+
+      // Alias pages (e.g. SQL formatter, CSS minifier) start in their own language
+      // and mode; the controls stay, so everything else remains one click away
+      const preset = options?.preset || {};
+      if (preset.language && Array.from(languageSelect.options).some(option => option.value === preset.language)) {
+        languageSelect.value = preset.language;
+      }
+      if (preset.mode === 'minify' || preset.mode === 'beautify') {
+        (preset.mode === 'minify' ? modeMinify : modeBeautify).checked = true;
+        updateButtonText();
+      }
 
       // Copy to clipboard
       copyBtn.addEventListener('click', () => {

@@ -148,6 +148,14 @@ html, body {
   border-radius: 0.375rem;
 }
 
+/* Alias pages (e.g. Unix timestamp converter) sit indented below their parent tool */
+.btn-toggle-nav a.tool-link-alias {
+  margin-left: 2.75rem;
+  border-left: 2px solid var(--bs-border-color);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
 /* Legal navigation links */
 .tool-link {
   padding: 0.25rem 0.5rem;
@@ -792,4 +800,24 @@ button:active:not(:disabled) {
 [data-bs-theme="dark"] .btn-outline-primary {
   --bs-btn-color: #6ea8fe;
   --bs-btn-border-color: #6ea8fe;
+}
+
+/* Links to alias pages inside a home page card sit above the card's stretched link */
+.tool-card-aliases {
+  position: relative;
+  z-index: 2;
+}
+
+/* WCAG 2.5.8: links at least 24px tall */
+.tool-card-aliases a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+
+/* Code examples in page text wrap instead of scrolling, so no part of
+   them is out of reach for keyboard users (axe scrollable-region-focusable) */
+pre.bg-body-secondary {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

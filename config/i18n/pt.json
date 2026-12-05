@@ -872,6 +872,50 @@
       "errorTerserLoad": "Não foi possível carregar a biblioteca Terser. Verifique sua conexão com a internet.",
       "errorMinifyDetail": "Falha na minificação: {message}"
     },
+    "sqlFormatter": {
+      "toc_title": "Formatador SQL",
+      "h1_title": "Formatador SQL — deixe consultas longas legíveis",
+      "card_description": "Formate consultas SQL com uma cláusula por linha, palavras-chave em maiúsculas e JOINs, condições e subconsultas indentados.",
+      "tool_description": "Formata consultas SQL com uma cláusula por linha, palavras-chave em maiúsculas e indentação para JOINs, condições e subconsultas. Escolha 2 espaços, 4 espaços ou tab; tudo roda no seu navegador.",
+      "linkTitle": {
+        "card": "Formatar e embelezar consultas SQL online",
+        "nav": "Formatador SQL",
+        "short": "Formatar SQL"
+      }
+    },
+    "htmlFormatter": {
+      "toc_title": "Formatador HTML",
+      "h1_title": "Formatador HTML — Formate e indente HTML online",
+      "card_description": "Formate HTML bagunçado ou minificado com indentação limpa de 2 ou 4 espaços ou tabulação, ou minifique de novo.",
+      "tool_description": "Cole o HTML e receba uma tag por linha, indentada com 2 espaços, 4 espaços ou tabulação. Mude para Minificar para remover comentários e quebras de linha; tudo roda no seu navegador.",
+      "linkTitle": {
+        "card": "Formatar e indentar código HTML online",
+        "nav": "Formatador HTML",
+        "short": "Formatar HTML"
+      }
+    },
+    "cssMinifier": {
+      "toc_title": "Minificador CSS",
+      "h1_title": "Minificador CSS — Minificar CSS sem quebrar strings",
+      "card_description": "Minificar CSS removendo comentários e espaços, ou formatar de novo um CSS minificado para deixá-lo legível.",
+      "tool_description": "Cole sua folha de estilo para minificar CSS: comentários e espaços desnecessários saem sem mexer nos valores de texto. Mude para Embelezar Código para ler CSS minificado de novo; tudo roda no seu navegador.",
+      "linkTitle": {
+        "card": "Minificar CSS online e formatar de novo",
+        "nav": "Minificador CSS",
+        "short": "Minificar CSS"
+      }
+    },
+    "jsMinifier": {
+      "toc_title": "Minificador JavaScript",
+      "h1_title": "Minificar JavaScript — arquivos JS menores com Terser",
+      "card_description": "Minifique JavaScript com o Terser: remove espaços, comentários e código morto, mantendo os nomes. Roda no seu navegador.",
+      "tool_description": "Cole o seu JavaScript e reduza o tamanho com o Terser: espaços, comentários e código inalcançável são removidos, e os nomes das variáveis continuam legíveis. O código é processado no seu navegador e nunca é enviado.",
+      "linkTitle": {
+        "card": "Minificar JavaScript online com Terser",
+        "nav": "Minificador JavaScript",
+        "short": "Minificar JS"
+      }
+    },
     "dataConverterTool": {
       "linkTitle": {
         "card": "Converta entre JSON, XML, YAML, CSV e timestamps",
@@ -933,6 +977,50 @@
         "yamlIndent": "Indentação YAML inválida perto de \"{near}\"",
         "csvArray": "A conversão para CSV requer um array de objetos",
         "unknownType": "Tipo de conversão desconhecido"
+      }
+    },
+    "unixTimestampConverter": {
+      "linkTitle": {
+        "card": "Converter timestamps Unix em data e vice-versa online",
+        "nav": "Conversor de timestamp Unix",
+        "short": "Timestamp Unix"
+      },
+      "toc_title": "Conversor de timestamp Unix",
+      "h1_title": "Conversor de timestamp Unix — de tempo epoch para data e vice-versa",
+      "card_description": "Converta timestamps Unix em datas legíveis e datas em tempo epoch, em segundos ou milissegundos.",
+      "tool_description": "Converte um timestamp Unix (tempo epoch) em uma data legível em UTC, ou uma data em timestamp. Aceita segundos e milissegundos, mostra o timestamp atual ao vivo e roda inteiramente no seu navegador."
+    },
+    "csvToJsonConverter": {
+      "toc_title": "Conversor de CSV para JSON",
+      "h1_title": "Conversor de CSV para JSON — transforme planilhas em objetos JSON",
+      "card_description": "Converta CSV em um array JSON com vírgula, ponto e vírgula ou tabulação como delimitador e o cabeçalho como chaves.",
+      "tool_description": "Cole um CSV do Excel, do Google Sheets ou de uma exportação de banco de dados e receba um array JSON com um objeto por linha. Escolha o delimitador e o cabeçalho; tudo roda no seu navegador.",
+      "linkTitle": {
+        "card": "Converter CSV para JSON online",
+        "nav": "Conversor de CSV para JSON",
+        "short": "CSV → JSON"
+      }
+    },
+    "jsonYamlConverter": {
+      "toc_title": "Conversor JSON para YAML",
+      "h1_title": "Conversor JSON para YAML — converta JSON em YAML e vice-versa",
+      "card_description": "Converta JSON em YAML limpo para Kubernetes, docker-compose ou GitHub Actions, e YAML de volta para JSON.",
+      "tool_description": "Cole JSON e receba YAML em estilo de bloco com aspas seguras, ou mude para YAML → JSON para transformar um arquivo de configuração em JSON. Tudo roda no seu navegador; nada é enviado.",
+      "linkTitle": {
+        "card": "Converter JSON para YAML e YAML para JSON online",
+        "nav": "Conversor JSON para YAML",
+        "short": "JSON ↔ YAML"
+      }
+    },
+    "xmlToJsonConverter": {
+      "toc_title": "Conversor de XML para JSON",
+      "h1_title": "Conversor de XML para JSON — com atributos, arrays e CDATA",
+      "card_description": "Converta XML para JSON com atributos, elementos repetidos como arrays e CDATA, ideal para respostas SOAP, feeds RSS e NF-e.",
+      "tool_description": "Cole o XML e receba JSON legível: atributos vão para @attributes, elementos repetidos viram arrays e os espaços da indentação são ignorados. A conversão roda inteiramente no seu navegador, sem enviar nada.",
+      "linkTitle": {
+        "card": "Converter XML para JSON online",
+        "nav": "Conversor de XML para JSON",
+        "short": "XML → JSON"
       }
     },
     "regexTesterTool": {
@@ -1292,6 +1380,62 @@
       "meta_title": "Formatador de Código – HTML, CSS, JavaScript, XML e SQL",
       "meta_description": "Cole HTML, CSS, JavaScript, XML ou SQL bagunçado e receba código limpo com a indentação que quiser, ou minifique. Formata enquanto digita, no navegador."
     },
+    "sqlFormatter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Embelezar SQL",
+        "Palavras-chave em maiúsculas",
+        "JOINs e subconsultas indentados",
+        "2 espaços, 4 espaços ou tab",
+        "Modo minificar SQL",
+        "Roda no navegador"
+      ],
+      "keywords": "formatar sql, formatador sql, embelezar sql, formatar consulta sql, indentar sql, sql beautifier, minificar sql",
+      "meta_title": "Formatar SQL online – Formatador SQL",
+      "meta_description": "Formatar SQL com uma cláusula por linha: palavras-chave em maiúsculas, JOINs e subconsultas indentados. Roda no seu navegador, sem upload das suas consultas."
+    },
+    "htmlFormatter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Formatar HTML",
+        "Indentação de 2 ou 4 espaços ou tabulação",
+        "Elementos vazios e tags SVG",
+        "Minificar HTML",
+        "Copiar e baixar",
+        "Roda no navegador"
+      ],
+      "keywords": "formatar html, formatador html, indentar html, embelezar html, html beautifier, organizar código html, minificar html",
+      "meta_title": "Formatar HTML – Formatador e Beautifier online",
+      "meta_description": "Formatar HTML online: indente HTML bagunçado ou minificado com 2 ou 4 espaços ou tabulação, ou minifique o código. Roda no seu navegador, sem upload."
+    },
+    "cssMinifier": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Minificar CSS",
+        "Remover comentários CSS",
+        "Reduzir espaços em branco",
+        "Seguro com valores de texto",
+        "Formatar CSS minificado",
+        "Copiar ou baixar como .css"
+      ],
+      "keywords": "minificar css, minificador css, comprimir css, reduzir css, remover comentários css, formatar css, desminificar css",
+      "meta_title": "Minificar CSS online – Minificador CSS seguro",
+      "meta_description": "Minificar CSS online: remova comentários e espaços sem quebrar valores de texto, ou formate de novo o CSS minificado. Roda no navegador, sem enviar nada."
+    },
+    "jsMinifier": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Minificação de JavaScript com Terser",
+        "Remove espaços e comentários",
+        "Remove código morto",
+        "Nomes legíveis (sem mangling)",
+        "Copiar e baixar como .js",
+        "Roda no navegador"
+      ],
+      "keywords": "minificar javascript, minificador js, comprimir javascript, reduzir javascript, terser online, remover comentários javascript, js minifier",
+      "meta_title": "Minificar JavaScript – minificador JS com Terser",
+      "meta_description": "Minificar JavaScript com o Terser: remove espaços, comentários e código morto, mantendo os nomes legíveis. Roda no seu navegador, sem upload do código."
+    },
     "dataConverterTool": {
       "keywords": "conversor de dados, json para xml, xml para json, conversor yaml, conversor csv, conversor timestamp, conversor epoch",
       "featureList": [
@@ -1305,6 +1449,62 @@
       "applicationCategory": "UtilityApplication",
       "meta_title": "Conversor de Dados – JSON, CSV, XML e YAML sem Upload",
       "meta_description": "Converta dados entre JSON, CSV, XML e YAML ou transforme timestamps Unix em datas. Erros claros, copie ou baixe o resultado. Tudo no seu navegador."
+    },
+    "unixTimestampConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Timestamp Unix para data",
+        "Data para timestamp Unix",
+        "Segundos e milissegundos",
+        "Timestamp atual ao vivo",
+        "Saída em UTC",
+        "Conversão automática ao digitar"
+      ],
+      "keywords": "conversor timestamp unix, converter timestamp em data, epoch para data, tempo unix, data para timestamp, milissegundos para data",
+      "meta_title": "Conversor de timestamp Unix – epoch para data, grátis",
+      "meta_description": "Converta timestamps Unix em data e datas em tempo epoch. Segundos ou milissegundos, timestamp atual ao vivo, saída em UTC. No seu navegador, sem upload."
+    },
+    "csvToJsonConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "CSV para array JSON",
+        "Vírgula, ponto e vírgula ou tabulação",
+        "Cabeçalho como chaves",
+        "Aspas conforme a RFC 4180",
+        "Indentação ajustável",
+        "JSON para CSV na mesma ferramenta"
+      ],
+      "keywords": "converter csv para json, csv para json, conversor csv json, csv para json online, excel csv para json, csv ponto e vírgula, tsv para json",
+      "meta_title": "Converter CSV para JSON online – sem upload",
+      "meta_description": "Converter CSV para JSON online: vírgula, ponto e vírgula ou tabulação, cabeçalho como chaves e aspas conforme a RFC 4180. Roda no navegador, sem upload."
+    },
+    "jsonYamlConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "JSON para YAML",
+        "YAML para JSON",
+        "YAML em bloco com 2 espaços",
+        "Aspas seguras em strings ambíguas",
+        "Comentários e listas aninhadas no YAML",
+        "Indentação JSON ajustável"
+      ],
+      "keywords": "converter json para yaml, conversor json yaml, yaml para json, json para yaml, converter yaml para json, kubernetes yaml, docker compose yaml",
+      "meta_title": "Converter JSON para YAML – e YAML para JSON, grátis",
+      "meta_description": "Converter JSON para YAML para Kubernetes, docker-compose e GitHub Actions, e também YAML para JSON. Aspas seguras, listas. No seu navegador, sem upload."
+    },
+    "xmlToJsonConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Conversão de XML para JSON",
+        "Atributos como @attributes",
+        "Elementos repetidos como arrays",
+        "Suporte a CDATA e namespaces",
+        "Indentação ajustável",
+        "Conversão automática ao digitar"
+      ],
+      "keywords": "converter xml para json, xml para json, conversor xml json, transformar xml em json, soap para json, rss para json, xml para json online",
+      "meta_title": "Converter XML para JSON online – grátis e privado",
+      "meta_description": "Converter XML para JSON online: atributos em @attributes, elementos repetidos como arrays, CDATA e namespaces. Roda no seu navegador, sem upload."
     },
     "sampleHelloWorld": {
       "keywords": "ferramenta de exemplo, ferramenta demo, hello world, transformação de texto, template para desenvolvedores",

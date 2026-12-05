@@ -872,6 +872,50 @@
       "errorTerserLoad": "Terser library failed to load. Please check your internet connection.",
       "errorMinifyDetail": "Minification failed: {message}"
     },
+    "sqlFormatter": {
+      "toc_title": "SQL Formatter",
+      "h1_title": "SQL Formatter — make long queries readable",
+      "card_description": "Format SQL queries with one clause per line, upper-case keywords and indented joins, conditions and subqueries.",
+      "tool_description": "Formats SQL queries in the clause-per-line style, with keywords in upper case and joins, conditions and subqueries indented. Choose 2 spaces, 4 spaces or a tab; everything runs in your browser.",
+      "linkTitle": {
+        "card": "Format and beautify SQL queries online",
+        "nav": "SQL Formatter",
+        "short": "SQL formatter"
+      }
+    },
+    "htmlFormatter": {
+      "toc_title": "HTML Formatter",
+      "h1_title": "HTML Formatter — Beautify and Indent HTML Online",
+      "card_description": "Beautify messy or minified HTML with clean indentation of 2 spaces, 4 spaces or tabs, or minify it again.",
+      "tool_description": "Paste HTML and get one tag per line, indented with 2 spaces, 4 spaces or a tab. Switch to Minify to strip comments and line breaks again; everything runs in your browser.",
+      "linkTitle": {
+        "card": "Beautify and indent HTML code online",
+        "nav": "HTML Formatter",
+        "short": "HTML formatter"
+      }
+    },
+    "cssMinifier": {
+      "toc_title": "CSS Minifier",
+      "h1_title": "CSS Minifier — Shrink Stylesheets Safely",
+      "card_description": "Minify CSS by removing comments and whitespace, or beautify minified CSS again. Safe for string values.",
+      "tool_description": "Paste your stylesheet to minify CSS: comments and unnecessary whitespace are removed without touching string values. Switch to Beautify to make minified CSS readable again; everything runs in your browser.",
+      "linkTitle": {
+        "card": "Minify CSS online and beautify it again",
+        "nav": "CSS Minifier",
+        "short": "CSS minifier"
+      }
+    },
+    "jsMinifier": {
+      "toc_title": "JavaScript Minifier",
+      "h1_title": "JavaScript Minifier — Smaller JS Files with Terser",
+      "card_description": "Minify JavaScript with Terser: removes whitespace, comments and dead code, keeps names readable. Runs in your browser.",
+      "tool_description": "Paste your JavaScript and shrink it with Terser: whitespace, comments and unreachable code are removed, while variable names stay readable. Your code is processed in your browser and never uploaded.",
+      "linkTitle": {
+        "card": "Minify JavaScript online with Terser",
+        "nav": "JavaScript Minifier",
+        "short": "JS minifier"
+      }
+    },
     "dataConverterTool": {
       "linkTitle": {
         "card": "Convert between JSON, XML, YAML, CSV and Unix timestamps online",
@@ -933,6 +977,50 @@
         "yamlIndent": "Invalid YAML indentation near \"{near}\"",
         "csvArray": "CSV conversion requires an array of objects",
         "unknownType": "Unknown conversion type"
+      }
+    },
+    "unixTimestampConverter": {
+      "linkTitle": {
+        "card": "Convert Unix timestamps to dates and back online",
+        "nav": "Unix Timestamp Converter",
+        "short": "Unix timestamp"
+      },
+      "toc_title": "Unix Timestamp Converter",
+      "h1_title": "Unix Timestamp Converter — Epoch to Date and Back",
+      "card_description": "Convert Unix timestamps to readable dates and dates back to epoch time, in seconds or milliseconds.",
+      "tool_description": "Convert a Unix timestamp (epoch time) into a readable UTC date, or turn a date into a timestamp. Works with seconds and milliseconds, shows the current timestamp live and runs entirely in your browser."
+    },
+    "csvToJsonConverter": {
+      "toc_title": "CSV to JSON Converter",
+      "h1_title": "CSV to JSON Converter — turn spreadsheet rows into JSON objects",
+      "card_description": "Convert CSV to a JSON array of objects, with comma, semicolon or tab delimiter and the header row as keys.",
+      "tool_description": "Paste CSV from Excel, Google Sheets or a database export and get a JSON array with one object per row. Choose the delimiter and header option; everything runs in your browser.",
+      "linkTitle": {
+        "card": "Convert CSV to JSON online",
+        "nav": "CSV to JSON Converter",
+        "short": "CSV → JSON"
+      }
+    },
+    "jsonYamlConverter": {
+      "toc_title": "JSON to YAML Converter",
+      "h1_title": "JSON to YAML Converter — and YAML Back to JSON",
+      "card_description": "Convert JSON to clean YAML for Kubernetes, docker-compose or GitHub Actions, and YAML back to JSON.",
+      "tool_description": "Paste JSON and get block-style YAML with safe quoting, or switch to YAML → JSON to turn a config file into JSON. Everything runs locally in your browser; nothing is uploaded.",
+      "linkTitle": {
+        "card": "Convert JSON to YAML and YAML to JSON online",
+        "nav": "JSON to YAML Converter",
+        "short": "JSON ↔ YAML"
+      }
+    },
+    "xmlToJsonConverter": {
+      "toc_title": "XML to JSON Converter",
+      "h1_title": "XML to JSON Converter — Attributes, Arrays and CDATA Handled",
+      "card_description": "Convert XML to JSON with attributes, repeated elements as arrays and CDATA, ideal for SOAP responses, RSS feeds and sitemaps.",
+      "tool_description": "Paste XML and get readable JSON: attributes land in @attributes, repeated elements become arrays and indentation whitespace is ignored. The conversion runs entirely in your browser, so nothing is uploaded.",
+      "linkTitle": {
+        "card": "Convert XML to JSON online",
+        "nav": "XML to JSON Converter",
+        "short": "XML → JSON"
       }
     },
     "regexTesterTool": {
@@ -1294,6 +1382,62 @@
       "meta_title": "Code Formatter – Beautify or Minify HTML, CSS, JS & SQL",
       "meta_description": "Paste messy HTML, CSS, JavaScript, XML or SQL and get clean, consistently indented code – or minify it. Auto-formats as you type, right in your browser."
     },
+    "sqlFormatter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "SQL beautifier",
+        "Upper-case keywords",
+        "Indented joins and subqueries",
+        "2 spaces, 4 spaces or tab",
+        "SQL minify mode",
+        "Runs in the browser"
+      ],
+      "keywords": "sql formatter, format sql, sql beautifier, sql pretty print, sql query formatter, format sql query, sql minify",
+      "meta_title": "SQL Formatter – Beautify SQL Queries Online",
+      "meta_description": "SQL formatter that puts each clause on its own line, upper-cases keywords and indents joins and subqueries. Runs in your browser, no upload needed."
+    },
+    "htmlFormatter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "HTML beautifier",
+        "Indent with 2 spaces, 4 spaces or tabs",
+        "Void elements and SVG tags",
+        "HTML minify",
+        "Copy and download",
+        "Runs in the browser"
+      ],
+      "keywords": "html formatter, html beautifier, format html, beautify html, indent html, pretty print html, html minify",
+      "meta_title": "HTML Formatter & Beautifier – Indent HTML Online",
+      "meta_description": "HTML formatter and beautifier: indent messy or minified HTML with 2 spaces, 4 spaces or tabs, or minify it again. Runs in your browser, no upload."
+    },
+    "cssMinifier": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Minify CSS",
+        "Remove CSS comments",
+        "Collapse whitespace",
+        "Safe for string values",
+        "Beautify minified CSS",
+        "Copy or download as .css"
+      ],
+      "keywords": "css minifier, minify css, css compressor, compress css, remove css comments, css beautifier, unminify css",
+      "meta_title": "CSS Minifier – Minify CSS Online, Safe for Strings",
+      "meta_description": "Online CSS minifier: strip comments and whitespace without breaking string values, or beautify minified CSS again. Runs in your browser, no upload needed."
+    },
+    "jsMinifier": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "JavaScript minification with Terser",
+        "Removes whitespace and comments",
+        "Dead code removal",
+        "Readable names (no mangling)",
+        "Copy and download as .js",
+        "Runs locally in the browser"
+      ],
+      "keywords": "javascript minifier, js minifier, minify javascript, terser online, compress javascript, js compressor, remove comments javascript",
+      "meta_title": "JavaScript Minifier – Minify JS Online with Terser",
+      "meta_description": "JavaScript minifier powered by Terser: strips whitespace, comments and dead code, keeps names readable. Runs in your browser, no upload of your code."
+    },
     "dataConverterTool": {
       "applicationCategory": "UtilityApplication",
       "featureList": [
@@ -1307,6 +1451,62 @@
       "keywords": "data converter, json to xml, xml to json, yaml converter, csv converter, timestamp converter, epoch converter",
       "meta_title": "JSON to CSV, XML & YAML Converter – Free, No Upload",
       "meta_description": "Convert data between JSON, CSV, XML and YAML or turn Unix timestamps into dates. Clear error messages, copy or download. Runs in your browser, no upload."
+    },
+    "unixTimestampConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Unix timestamp to date",
+        "Date to Unix timestamp",
+        "Seconds and milliseconds",
+        "Live current timestamp",
+        "UTC output",
+        "Auto-convert while typing"
+      ],
+      "keywords": "unix timestamp converter, epoch converter, timestamp to date, date to timestamp, epoch time, unix time, milliseconds to date",
+      "meta_title": "Unix Timestamp Converter – Epoch to Date, Free",
+      "meta_description": "Convert Unix timestamps to dates and dates to epoch time. Seconds or milliseconds, live current timestamp, UTC output. Runs in your browser, no upload."
+    },
+    "csvToJsonConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "CSV to JSON array",
+        "Comma, semicolon or tab delimiter",
+        "Header row as keys",
+        "RFC 4180 quoted fields",
+        "Adjustable indentation",
+        "JSON to CSV in the same tool"
+      ],
+      "keywords": "csv to json, convert csv to json, csv to json online, csv json converter, excel csv to json, tsv to json, csv parser",
+      "meta_title": "CSV to JSON Converter – Online, No Upload",
+      "meta_description": "Convert CSV to JSON online: comma, semicolon or tab delimiter, header row as keys, quoted fields per RFC 4180. Runs in your browser, nothing is uploaded."
+    },
+    "jsonYamlConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "JSON to YAML",
+        "YAML to JSON",
+        "Two-space block-style YAML",
+        "Safe quoting of ambiguous strings",
+        "Comments and nested lists in YAML input",
+        "Adjustable JSON indentation"
+      ],
+      "keywords": "json to yaml converter, yaml to json, convert json to yaml, json to yaml, yaml converter, kubernetes yaml, docker compose yaml",
+      "meta_title": "JSON to YAML Converter – and YAML to JSON, Free",
+      "meta_description": "JSON to YAML converter for Kubernetes, docker-compose and GitHub Actions, with YAML to JSON too. Safe quoting, nested lists. Runs in your browser, no upload."
+    },
+    "xmlToJsonConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "XML to JSON conversion",
+        "Attributes as @attributes",
+        "Repeated elements as arrays",
+        "CDATA and namespace support",
+        "Adjustable indentation",
+        "Auto-convert while typing"
+      ],
+      "keywords": "xml to json, xml to json converter, convert xml to json, xml to json online, soap to json, rss to json, xml parser",
+      "meta_title": "XML to JSON Converter – Online, Free & Private",
+      "meta_description": "Convert XML to JSON online: attributes as @attributes, repeated elements as arrays, CDATA and namespaces handled. Runs in your browser, no upload."
     },
     "regexTesterTool": {
       "applicationCategory": "UtilityApplication",

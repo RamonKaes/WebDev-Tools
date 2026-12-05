@@ -190,11 +190,23 @@ describe('CodeFormatterTool – CSS minify', () => {
     expect(result).toContain('body');
   });
 
-  test('collapses whitespace around braces and semicolons', async () => {
+  test('collapses whitespace around braces, colons and semicolons', async () => {
     const result = await format(c, 'body { color: red ; margin: 0 ; }');
-    expect(result).not.toMatch(/\s{2,}/);
-    // colon spacing inside values is preserved (no colon stripping)
-    expect(result).toContain('color: red');
+    expect(result).toBe('body{color:red;margin:0}');
+  });
+
+  test('keeps the spaces calc() needs around + and -', async () => {
+    expect(await format(c, 'a { width: calc(100% - 2rem); margin: calc(1px + 2px); }'))
+      .toBe('a{width:calc(100% - 2rem);margin:calc(1px + 2px)}');
+  });
+
+  test('copies quoted strings unchanged, also around , ; { }', async () => {
+    expect(await format(c, 'p::before { content: "x , y ; { z }"; }')).toBe('p::before{content:"x , y ; { z }"}');
+    expect(await format(c, "a { content: '/* not a comment */'; }")).toBe("a{content:'/* not a comment */'}");
+  });
+
+  test('a quote inside a comment does not start a string', async () => {
+    expect(await format(c, "/* it's */ .a > .b , .c { color: #fff; }")).toBe('.a>.b,.c{color:#fff}');
   });
 
   test('preserves colon spacing inside string values', async () => {
@@ -495,5 +507,74 @@ describe('CodeFormatterTool – SQL beautify layout', () => {
     setMode(c, 'minify');
     const result = await format(c, 'SELECT /* key */ id FROM users');
     expect(result).toBe('SELECT id FROM users');
+  });
+});
+
+// ─── Alias preset (e.g. the SQL formatter or CSS minifier pages) ──────────────
+
+describe('codeFormatterTool – Alias preset', () => {
+  function openWithPreset(preset) {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    tool.open(container, { preset });
+    return container;
+  }
+
+  test('starts in the language and mode the preset names', async () => {
+    const c = openWithPreset({ language: 'css', mode: 'minify' });
+    expect(c.querySelector('#codeLanguage').value).toBe('css');
+    expect(c.querySelector('#modeMinify').checked).toBe(true);
+    expect(await format(c, 'body {\n  color: red;\n}\n')).toBe('body{color:red}');
+    cleanup(c);
+  });
+
+  test('a beautify preset formats SQL without touching the mode default', async () => {
+    const c = openWithPreset({ language: 'sql', mode: 'beautify' });
+    expect(c.querySelector('#codeLanguage').value).toBe('sql');
+    expect(c.querySelector('#modeBeautify').checked).toBe(true);
+    expect(await format(c, 'select a from t where b=1')).toBe('SELECT\n    a\nFROM\n    t\nWHERE\n    b = 1');
+    cleanup(c);
+  });
+
+  test('unknown preset values fall back to the defaults', () => {
+    const c = openWithPreset({ language: 'cobol', mode: 'shrink' });
+    expect(c.querySelector('#codeLanguage').value).toBe('html');
+    expect(c.querySelector('#modeBeautify').checked).toBe(true);
+    cleanup(c);
+  });
+});
+
+// ─── SQL minify keeps strings intact ──────────────────────────────────────────
+
+describe('CodeFormatterTool – SQL minify', () => {
+  let c;
+  beforeEach(() => { c = openTool(); setLanguage(c, 'sql'); setMode(c, 'minify'); });
+  afterEach(() => cleanup(c));
+
+  test('comment markers inside strings are text, not comments', async () => {
+    expect(await format(c, "select 'it''s -- not a comment' from t")).toBe("select 'it''s -- not a comment' from t");
+    expect(await format(c, "select x from t where y = '/* no */'")).toBe("select x from t where y = '/* no */'");
+  });
+
+  test('spaces inside strings survive, spaces outside collapse', async () => {
+    expect(await format(c, "select   'a   b'\n  from   t")).toBe("select 'a   b' from t");
+  });
+
+  test('removes real comments and keeps the tokens around them apart', async () => {
+    expect(await format(c, 'select a -- the id\nfrom t /* all */ where b=1')).toBe('select a from t where b=1');
+    expect(await format(c, 'select a/*x*/from t')).toBe('select a from t');
+  });
+});
+
+// ─── HTML beautify with custom elements ───────────────────────────────────────
+
+describe('CodeFormatterTool – HTML custom elements', () => {
+  test('a custom element holding only text does not shift the following lines', async () => {
+    const c = openTool();
+    setLanguage(c, 'html');
+    setMode(c, 'beautify');
+    expect(await format(c, '<div><my-badge>New</my-badge><p>x</p></div>'))
+      .toBe('<div>\n    <my-badge>New</my-badge>\n    <p>x</p>\n</div>');
+    cleanup(c);
   });
 });

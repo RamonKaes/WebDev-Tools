@@ -199,7 +199,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled space-y-1">
               <?php foreach ($navigationStructure['encoders'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
               <?php endforeach; ?>
@@ -219,7 +219,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled space-y-1">
               <?php foreach ($navigationStructure['formatters'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
               <?php endforeach; ?>
@@ -241,7 +241,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled space-y-1">
               <?php foreach ($navigationStructure['converters'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
               <?php endforeach; ?>
@@ -263,7 +263,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled space-y-1">
               <?php foreach ($navigationStructure['generators'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
               <?php endforeach; ?>
@@ -285,7 +285,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled space-y-1">
               <?php foreach ($navigationStructure['references'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
               <?php endforeach; ?>
@@ -307,7 +307,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled space-y-1">
               <?php foreach ($navigationStructure['stringtools'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
               <?php endforeach; ?>
@@ -329,7 +329,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled space-y-1">
               <?php foreach ($navigationStructure['utilities'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
               <?php endforeach; ?>
@@ -379,7 +379,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled">
               <?php foreach ($navigationStructure['encoders'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   aria-label="<?= htmlspecialchars(($toolTitles[$tool['key']]['toc_title'] ?? $tool['key']) . ' - Mobile Navigation', ENT_QUOTES, 'UTF-8') ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
@@ -399,7 +399,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled">
               <?php foreach ($navigationStructure['formatters'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"
                   aria-label="<?= htmlspecialchars(($toolTitles[$tool['key']]['toc_title'] ?? $tool['key']) . ' - Mobile Navigation', ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
@@ -419,7 +419,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled">
               <?php foreach ($navigationStructure['converters'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"
                   aria-label="<?= htmlspecialchars(($toolTitles[$tool['key']]['toc_title'] ?? $tool['key']) . ' - Mobile Navigation', ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
@@ -439,7 +439,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled">
               <?php foreach ($navigationStructure['generators'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"
                   aria-label="<?= htmlspecialchars(($toolTitles[$tool['key']]['toc_title'] ?? $tool['key']) . ' - Mobile Navigation', ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
@@ -459,7 +459,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled">
               <?php foreach ($navigationStructure['references'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"
                   aria-label="<?= htmlspecialchars(($toolTitles[$tool['key']]['toc_title'] ?? $tool['key']) . ' - Mobile Navigation', ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
@@ -479,7 +479,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled">
               <?php foreach ($navigationStructure['stringtools'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"
                   aria-label="<?= htmlspecialchars(($toolTitles[$tool['key']]['toc_title'] ?? $tool['key']) . ' - Mobile Navigation', ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>
@@ -499,7 +499,7 @@ $openMenuLabel = $openMenuLabels[$lang] ?? 'Open menu';
             <ul class="btn-toggle-nav list-unstyled">
               <?php foreach ($navigationStructure['utilities'] as $tool) : ?>
               <li><a href="<?= $toolBaseUrl . $tool['url'] ?>"
-                  class="text-secondary text-decoration-none rounded tool-link mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
+                  class="text-secondary text-decoration-none rounded tool-link<?= !empty($tool['isAlias']) ? ' tool-link-alias' : '' ?> mobile-nav-link <?= $currentTool === $tool['key'] ? 'active' : '' ?>"
                   title="<?= htmlspecialchars($toolTitles[$tool['key']]['linkTitle']['nav'] ?? $toolTitles[$tool['key']]['toc_title'] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?>"
                   aria-label="<?= htmlspecialchars(($toolTitles[$tool['key']]['toc_title'] ?? $tool['key']) . ' - Mobile Navigation', ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($toolTitles[$tool['key']]['toc_title'] ?? $toolTitles[$tool['key']] ?? $tool['key'], ENT_QUOTES, 'UTF-8') ?></a>
               </li>

@@ -125,6 +125,12 @@ Browser-Tests: `tests/browser/` (Chrome + lokaler Apache mit `.htaccess.producti
 
 ---
 
+## Alias-Seiten
+
+Eigene URL und eigener Text für einen Modus eines bestehenden Tools (z. B. `unix-timestamp-converter` → Datenkonverter). In `config/tools.php` mit `module` (Eltern-Tool) und `preset` (Startzustand), optional `listed => false`. Ablauf und Checkliste: `docs/techstack/NEUES-TOOL.md`, Abschnitt „Alias-Seite statt neuem Tool“.
+
+---
+
 ## URL-Änderungen → htaccess-Rewrite-Rules
 
 Bei jeder URL-Änderung (neuer Slug, umbenanntes Tool, neue Sprachversion) **immer beide** Dateien aktualisieren:

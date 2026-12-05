@@ -25,11 +25,31 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://webdev-tools.info/it/convertitore-json-yaml/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://webdev-tools.info/it/convertitore-px-rem/</loc>
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://webdev-tools.info/it/convertitore-timestamp-unix/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://webdev-tools.info/it/csv-in-json/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://webdev-tools.info/it/escapatore-stringhe/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://webdev-tools.info/it/formattatore-html/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://webdev-tools.info/it/formattatore-sql/</loc>
     <changefreq>weekly</changefreq>
   </url>
   <url>
@@ -69,6 +89,14 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://webdev-tools.info/it/minificatore-css/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://webdev-tools.info/it/minificatore-js/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://webdev-tools.info/it/punycode-converter/</loc>
     <changefreq>weekly</changefreq>
   </url>
@@ -86,6 +114,10 @@
   </url>
   <url>
     <loc>https://webdev-tools.info/it/url-encoder-decoder/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://webdev-tools.info/it/xml-in-json/</loc>
     <changefreq>weekly</changefreq>
   </url>
 </urlset>

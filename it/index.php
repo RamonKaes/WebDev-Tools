@@ -285,32 +285,20 @@ if ($manifest && isset($manifest['generatedAt'])) {
             </div>
           </a>
         </div>
-        <div class="col-12 col-md-6 col-lg-4 tool-item" data-category="formatters">
-          <a href="<?= getToolUrl('codeFormatterTool', 'it') ?>" data-tool-id="codeFormatterTool" class="text-decoration-none" title="<?= htmlspecialchars($tools['codeFormatterTool']['linkTitle']['card'] ?? $tools['codeFormatterTool']['toc_title'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
-              <div class="card h-100 tool-card">
-                <div class="card-body d-flex flex-column">
-                  <div class="card-title fs-6 fw-semibold mb-2">
-                    <i class="bi bi-code-square me-2"></i>
-                    <?= htmlspecialchars($tools['codeFormatterTool']['toc_title'] ?? 'Code Formatter & Beautifier', ENT_QUOTES, 'UTF-8') ?>
-                  </div>
-                  <p class="card-text text-secondary flex-grow-1">
-                    <?= htmlspecialchars($tools['codeFormatterTool']['card_description'] ?? '', ENT_QUOTES, 'UTF-8') ?>
-                  </p>
-              </div>
-            </div>
-          </a>
-        </div>
+          <?php $cardToolId = 'codeFormatterTool'; include __DIR__ . '/../partials/tool-card.php'; ?>
+
+          <?php $cardToolId = 'dataConverterTool'; include __DIR__ . '/../partials/tool-card.php'; ?>
 
         <div class="col-12 col-md-6 col-lg-4 tool-item" data-category="converters">
-          <a href="<?= getToolUrl('dataConverterTool', 'it') ?>" data-tool-id="dataConverterTool" class="text-decoration-none" title="<?= htmlspecialchars($tools['dataConverterTool']['linkTitle']['card'] ?? $tools['dataConverterTool']['toc_title'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
+          <a href="<?= getToolUrl('unixTimestampConverter', 'it') ?>" data-tool-id="unixTimestampConverter" class="text-decoration-none" title="<?= htmlspecialchars($tools['unixTimestampConverter']['linkTitle']['card'] ?? $tools['unixTimestampConverter']['toc_title'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
               <div class="card h-100 tool-card">
                 <div class="card-body d-flex flex-column">
                   <div class="card-title fs-6 fw-semibold mb-2">
-                    <i class="bi bi-arrow-left-right me-2"></i>
-                    <?= htmlspecialchars($tools['dataConverterTool']['toc_title'] ?? 'Data Converter', ENT_QUOTES, 'UTF-8') ?>
+                    <i class="bi bi-clock-history me-2"></i>
+                    <?= htmlspecialchars($tools['unixTimestampConverter']['toc_title'] ?? 'Unix Timestamp Converter', ENT_QUOTES, 'UTF-8') ?>
                   </div>
                   <p class="card-text text-secondary flex-grow-1">
-                    <?= htmlspecialchars($tools['dataConverterTool']['card_description'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                    <?= htmlspecialchars($tools['unixTimestampConverter']['card_description'] ?? '', ENT_QUOTES, 'UTF-8') ?>
                   </p>
               </div>
             </div>

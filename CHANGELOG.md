@@ -6,7 +6,25 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) · Versioning: 
 
 ## [Unreleased]
 
+### ✨ Added
+- **Unix Timestamp Converter** – its own page in all 6 languages
+  (`/unix-timestamp-converter/`, `/de/unix-timestamp-konverter/`, …) with a
+  home page card. It opens the data converter in timestamp mode and explains
+  epoch time, seconds vs. milliseconds, code snippets and common pitfalls.
+- **Alias pages** – a registry entry can now run another tool's script with a
+  preset (`module`, `preset`, optional `listed => false` in
+  `config/tools.php`), so existing features get their own URL and text
+  without new JavaScript. Alias and parent tool link to each other first under
+  "Related tools".
+- **Seven more alias pages** in all 6 languages: CSV to JSON, JSON ↔ YAML,
+  XML to JSON (data converter) and SQL formatter, HTML formatter, CSS minifier,
+  JavaScript minifier (code formatter). Aliases sit indented under their parent
+  in the sidebar and appear as links in the parent's home card footer.
+
 ### 🐛 Fixed
+- **Code formatter** – SQL minify no longer changes string literals, CSS minify
+  keeps strings intact and drops needless spaces, and HTML custom elements with
+  a hyphen no longer break the indentation.
 - **QR code generator** – phone cameras could not read the codes, above all
   on the dark theme: the code filled the canvas edge to edge, without the
   4-module quiet zone the QR standard requires, so the finder patterns sat

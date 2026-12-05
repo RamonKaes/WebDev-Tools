@@ -29,8 +29,12 @@
 
   /**
    * Initialize the Data Converter Tool
+   *
+   * @param {HTMLElement} [_container] - Unused, the tool renders into #tool-container
+   * @param {Object} [options] - Options from the tool loader
+   * @param {Object} [options.preset] - Starting state of an alias page, e.g. { conversionType: 'timestampToDate' }
    */
-  function init() {
+  function init(_container, options = {}) {
     // Create HTML template
     const container = document.getElementById('tool-container');
     if (!container) {
@@ -1130,6 +1134,13 @@
     if (document.getElementById('currentTimestampSeconds')) {
       showCurrentTimestamp();
       setInterval(showCurrentTimestamp, 1000);
+    }
+
+    // Alias pages (e.g. the Unix timestamp converter) start in their own mode;
+    // the dropdown stays so the other conversions remain one click away
+    const presetType = options?.preset?.conversionType;
+    if (presetType && Array.from(conversionType.options).some(option => option.value === presetType)) {
+      conversionType.value = presetType;
     }
 
     updateUI();

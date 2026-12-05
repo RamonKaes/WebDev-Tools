@@ -319,6 +319,28 @@
     return;
   }
 
+  // Alias pages (own URL and text) run another tool's script in a preset state.
+  // tool-base.php renders both from config/tools.php onto the container.
+  const moduleId = container.dataset.module || toolId;
+  const preset = parsePreset(container.dataset.preset);
+
+  /**
+   * Parse the alias preset rendered by tool-base.php
+   *
+   * @param {string|undefined} raw - JSON object or undefined
+   * @returns {Object} Preset, empty if missing or invalid
+   */
+  function parsePreset(raw) {
+    if (!raw) return {};
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (e) {
+      console.warn('[ToolLoader] Ignoring invalid preset:', e);
+      return {};
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', async function() {
     try {
       // Load manifest first
@@ -331,16 +353,16 @@
       }
 
       // Dynamically load the tool module
-      await loadToolModule(toolId);
+      await loadToolModule(moduleId);
 
       // Load the tool from registry
       if (window.Tools && window.Tools.get) {
-        const tool = window.Tools.get(toolId);
+        const tool = window.Tools.get(moduleId);
         if (tool && typeof tool.open === 'function') {
-          tool.open(container);
+          tool.open(container, { preset });
           console.debug(`[Tool] ${toolId} loaded successfully`);
         } else {
-          console.error(`[Tool] ${toolId} not found or missing open() method`);
+          console.error(`[Tool] ${moduleId} not found or missing open() method`);
         }
       }
 

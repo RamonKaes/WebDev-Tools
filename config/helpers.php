@@ -497,18 +497,52 @@ function getNavigationStructure(string $lang = 'en'): array
     'utilities' => []
     ];
 
+    $aliases = [];
     foreach ($toolsConfig as $toolId => $config) {
+        // Alias pages can opt out of the sidebar (see config/tools.php)
+        if (($config['listed'] ?? true) === false) {
+            continue;
+        }
         $category = $config['category'] ?? 'utilities';
-        if (isset($navigation[$category])) {
-          // Use localized slug if available, otherwise use default slug
-            $slug = $config['slugs'][$lang] ?? $config['slug'];
+        if (!isset($navigation[$category])) {
+            continue;
+        }
+        // Use localized slug if available, otherwise use default slug
+        $slug = $config['slugs'][$lang] ?? $config['slug'];
+        $entry = [
+          'key' => $toolId,
+          'icon' => $config['icon'] ?? 'bi-tool',
+          'url' => '/' . $slug . '/',
+          'slug' => $slug,
+          'isAlias' => isset($config['module'])
+        ];
 
-            $navigation[$category][] = [
-            'key' => $toolId,
-            'icon' => $config['icon'] ?? 'bi-tool',
-            'url' => '/' . $slug . '/',
-            'slug' => $slug
-            ];
+        if (isset($config['module'])) {
+            $aliases[] = [$config['module'], $category, $entry];
+        } else {
+            $navigation[$category][] = $entry;
+        }
+    }
+
+    // Alias pages sit right below the tool whose script they run (indented in the sidebar)
+    foreach ($aliases as [$parentId, $category, $entry]) {
+        $position = null;
+        foreach ($navigation as $navCategory => $entries) {
+            foreach ($entries as $index => $candidate) {
+                if ($candidate['key'] === $parentId) {
+                    $category = $navCategory;
+                    $position = $index + 1;
+                }
+            }
+        }
+        // Keep earlier aliases of the same parent above this one
+        while ($position !== null && ($navigation[$category][$position]['isAlias'] ?? false)) {
+            $position++;
+        }
+        if ($position === null) {
+            $navigation[$category][] = $entry;
+        } else {
+            array_splice($navigation[$category], $position, 0, [$entry]);
         }
     }
 

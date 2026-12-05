@@ -935,6 +935,16 @@
         "unknownType": "Tipo de conversão desconhecido"
       }
     },
+    "unixTimestampConverter": {
+      "linkTitle": {
+        "card": "Converter timestamps Unix em data e vice-versa online",
+        "nav": "Conversor de timestamp Unix"
+      },
+      "toc_title": "Conversor de timestamp Unix",
+      "h1_title": "Conversor de timestamp Unix — de tempo epoch para data e vice-versa",
+      "card_description": "Converta timestamps Unix em datas legíveis e datas em tempo epoch, em segundos ou milissegundos.",
+      "tool_description": "Converte um timestamp Unix (tempo epoch) em uma data legível em UTC, ou uma data em timestamp. Aceita segundos e milissegundos, mostra o timestamp atual ao vivo e roda inteiramente no seu navegador."
+    },
     "regexTesterTool": {
       "linkTitle": {
         "card": "Teste e depure padrões de expressões regulares",
@@ -1305,6 +1315,20 @@
       "applicationCategory": "UtilityApplication",
       "meta_title": "Conversor de Dados – JSON, CSV, XML e YAML sem Upload",
       "meta_description": "Converta dados entre JSON, CSV, XML e YAML ou transforme timestamps Unix em datas. Erros claros, copie ou baixe o resultado. Tudo no seu navegador."
+    },
+    "unixTimestampConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Timestamp Unix para data",
+        "Data para timestamp Unix",
+        "Segundos e milissegundos",
+        "Timestamp atual ao vivo",
+        "Saída em UTC",
+        "Conversão automática ao digitar"
+      ],
+      "keywords": "conversor timestamp unix, converter timestamp em data, epoch para data, tempo unix, data para timestamp, milissegundos para data",
+      "meta_title": "Conversor de timestamp Unix – epoch para data, grátis",
+      "meta_description": "Converta timestamps Unix em data e datas em tempo epoch. Segundos ou milissegundos, timestamp atual ao vivo, saída em UTC. No seu navegador, sem upload."
     },
     "sampleHelloWorld": {
       "keywords": "ferramenta de exemplo, ferramenta demo, hello world, transformação de texto, template para desenvolvedores",

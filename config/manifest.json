@@ -1,5 +1,5 @@
 {
-    "version": "e618aa81c50107a8",
+    "version": "78fdd54833627738",
     "tools": {
         "base64EncoderDecoder": {
             "id": "base64EncoderDecoder",
@@ -164,6 +164,35 @@
             ],
             "hasFeaturesSection": true,
             "hasAboutSection": false
+        },
+        "unixTimestampConverter": {
+            "id": "unixTimestampConverter",
+            "slug": "unix-timestamp-converter",
+            "slugs": {
+                "en": "unix-timestamp-converter",
+                "de": "unix-timestamp-konverter",
+                "es": "conversor-timestamp-unix",
+                "pt": "conversor-timestamp-unix",
+                "fr": "convertisseur-timestamp-unix",
+                "it": "convertitore-timestamp-unix"
+            },
+            "url": "/unix-timestamp-converter/",
+            "category": "converters",
+            "icon": "bi-clock-history",
+            "jsPath": "/assets/js/tools/dataConverterTool.js",
+            "externalLibraries": [],
+            "features": [
+                "timestamp-to-date",
+                "date-to-timestamp",
+                "seconds-and-milliseconds",
+                "current-timestamp"
+            ],
+            "hasFeaturesSection": true,
+            "hasAboutSection": false,
+            "module": "dataConverterTool",
+            "preset": {
+                "conversionType": "timestampToDate"
+            }
         },
         "jwtDecoderTool": {
             "id": "jwtDecoderTool",

@@ -637,3 +637,43 @@ describe('DataConverterTool – CSV multi-line fields', () => {
     expect(JSON.parse(output)).toEqual([{ a: '1', b: '2' }]);
   });
 });
+
+// ─── Alias preset (e.g. the Unix timestamp converter page) ────────────────────
+
+describe('DataConverterTool – Alias preset', () => {
+  function openWithPreset(preset) {
+    const container = document.createElement('div');
+    document.getElementById('tool-container')?.remove();
+    container.id = 'tool-container';
+    document.body.appendChild(container);
+    tool.open(container, { preset });
+    return container;
+  }
+
+  test('starts in the conversion the preset names, with its options shown', () => {
+    const container = openWithPreset({ conversionType: 'timestampToDate' });
+    expect(document.getElementById('conversionType').value).toBe('timestampToDate');
+    expect(document.getElementById('timestampOptions').classList.contains('d-none')).toBe(false);
+    expect(convert('1700000000')).toBe('2023-11-14 22:13:20 UTC');
+    cleanup(container);
+  });
+
+  test('keeps the dropdown, so the other conversions stay available', () => {
+    const container = openWithPreset({ conversionType: 'timestampToDate' });
+    setConversionType('dateToTimestamp');
+    expect(convert('2023-11-14 22:13:20')).toBe('1700000000');
+    cleanup(container);
+  });
+
+  test('an unknown conversion in the preset falls back to the default', () => {
+    const container = openWithPreset({ conversionType: 'noSuchConversion' });
+    expect(document.getElementById('conversionType').value).toBe('jsonToXml');
+    cleanup(container);
+  });
+
+  test('opening without options still starts with the default conversion', () => {
+    const container = openTool();
+    expect(document.getElementById('conversionType').value).toBe('jsonToXml');
+    cleanup(container);
+  });
+});

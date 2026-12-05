@@ -935,6 +935,16 @@
         "unknownType": "Type de conversion inconnu"
       }
     },
+    "unixTimestampConverter": {
+      "linkTitle": {
+        "card": "Convertir des timestamps Unix en date et inversement en ligne",
+        "nav": "Convertisseur de timestamp Unix"
+      },
+      "toc_title": "Convertisseur de timestamp Unix",
+      "h1_title": "Convertisseur de timestamp Unix — du temps epoch à la date et inversement",
+      "card_description": "Convertissez des timestamps Unix en dates lisibles et des dates en temps epoch, en secondes ou millisecondes.",
+      "tool_description": "Convertit un timestamp Unix (temps epoch) en date lisible en UTC, ou une date en timestamp. Prend en charge les secondes et les millisecondes, affiche le timestamp actuel en direct et fonctionne entièrement dans votre navigateur."
+    },
     "regexTesterTool": {
       "linkTitle": {
         "card": "Tester et déboguer des expressions régulières en ligne",
@@ -1305,6 +1315,20 @@
       "keywords": "convertisseur données, json vers xml, xml vers json, convertisseur yaml, convertisseur csv, convertisseur timestamp, convertisseur epoch",
       "meta_title": "Convertir JSON en CSV, XML et YAML – Gratuit, sans envoi",
       "meta_description": "Convertissez vos données entre JSON, CSV, XML et YAML ou un timestamp Unix en date. Erreurs explicites, copie ou export. Tout reste dans votre navigateur."
+    },
+    "unixTimestampConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Timestamp Unix en date",
+        "Date en timestamp Unix",
+        "Secondes et millisecondes",
+        "Timestamp actuel en direct",
+        "Résultat en UTC",
+        "Conversion automatique pendant la saisie"
+      ],
+      "keywords": "convertisseur timestamp unix, timestamp en date, epoch en date, heure unix, date en timestamp, millisecondes en date",
+      "meta_title": "Convertisseur timestamp Unix – epoch en date, gratuit",
+      "meta_description": "Convertissez un timestamp Unix en date et une date en temps epoch. Secondes ou millisecondes, timestamp actuel en direct, résultat en UTC. Sans envoi."
     },
     "regexTesterTool": {
       "applicationCategory": "UtilityApplication",

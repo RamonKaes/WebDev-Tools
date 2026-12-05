@@ -103,6 +103,25 @@ test('data-converter turns JSON into CSV', async ({ page }) => {
   expect(file.text).toContain('a');
 });
 
+test('unix-timestamp-converter starts in timestamp mode and converts both ways', async ({ page }) => {
+  // Alias page: runs the data converter with a preset instead of its own script
+  await openTool(page, 'unix-timestamp-converter');
+  await expect(page.locator('#conversionType')).toHaveValue('timestampToDate');
+  await page.locator('#inputData').fill('1700000000');
+  await page.locator('#convertBtn').click();
+  await expect(page.locator('#outputData')).toHaveValue('2023-11-14 22:13:20 UTC');
+  await page.locator('#conversionType').selectOption('dateToTimestamp');
+  await page.locator('#inputData').fill('2023-11-14 22:13:20');
+  await page.locator('#convertBtn').click();
+  await expect(page.locator('#outputData')).toHaveValue('1700000000');
+});
+
+test('the German unix timestamp page also starts in timestamp mode', async ({ page }) => {
+  await openTool(page, 'de/unix-timestamp-konverter');
+  await expect(page.locator('#conversionType')).toHaveValue('timestampToDate');
+  await expect(page.locator('h1')).toContainText('Unix-Timestamp-Konverter');
+});
+
 test('jwt-decoder shows header and payload', async ({ page }) => {
   await openTool(page, 'jwt-decoder');
   await page.locator('#jwtInput').fill(JWT);

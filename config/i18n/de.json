@@ -935,6 +935,16 @@
         "unknownType": "Unbekannter Konvertierungstyp"
       }
     },
+    "unixTimestampConverter": {
+      "linkTitle": {
+        "card": "Unix-Timestamps online in Datum umrechnen und zurück",
+        "nav": "Unix-Timestamp-Konverter"
+      },
+      "toc_title": "Unix-Timestamp-Konverter",
+      "h1_title": "Unix-Timestamp-Konverter — Epoch-Zeit in Datum umrechnen und zurück",
+      "card_description": "Unix-Timestamps in lesbare Daten umrechnen und Daten zurück in Epoch-Zeit, in Sekunden oder Millisekunden.",
+      "tool_description": "Rechnet einen Unix-Timestamp (Epoch-Zeit) in ein lesbares Datum in UTC um oder ein Datum in einen Timestamp. Unterstützt Sekunden und Millisekunden, zeigt den aktuellen Timestamp live an und läuft komplett im Browser."
+    },
     "regexTesterTool": {
       "linkTitle": {
         "card": "Reguläre Ausdrücke online testen und debuggen, mit hervorgehobenen Treffern",
@@ -1305,6 +1315,20 @@
       "applicationCategory": "UtilityApplication",
       "meta_title": "JSON in CSV, XML & YAML umwandeln – kostenlos, ohne Upload",
       "meta_description": "Wandeln Sie Daten zwischen JSON, CSV, XML und YAML um oder machen Sie aus Unix-Timestamps lesbare Daten. Klare Fehlermeldungen – alles lokal im Browser."
+    },
+    "unixTimestampConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Unix-Timestamp in Datum",
+        "Datum in Unix-Timestamp",
+        "Sekunden und Millisekunden",
+        "Aktueller Timestamp live",
+        "Ausgabe in UTC",
+        "Automatische Umrechnung beim Tippen"
+      ],
+      "keywords": "unix timestamp umrechnen, timestamp in datum, epoch zeit umrechnen, unixzeit, datum in timestamp, unix timestamp konverter",
+      "meta_title": "Unix-Timestamp-Konverter – Epoch in Datum, kostenlos",
+      "meta_description": "Unix-Timestamp in Datum umrechnen und Datum in Epoch-Zeit. Sekunden oder Millisekunden, aktueller Timestamp live, Ausgabe in UTC. Im Browser, kein Upload."
     },
     "sampleHelloWorld": {
       "keywords": "beispiel tool, demo tool, hello world, text transformation, entwickler vorlage",

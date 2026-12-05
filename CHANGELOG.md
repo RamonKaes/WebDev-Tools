@@ -6,6 +6,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) · Versioning: 
 
 ## [Unreleased]
 
+### ✨ Added
+- **Unix Timestamp Converter** – its own page in all 6 languages
+  (`/unix-timestamp-converter/`, `/de/unix-timestamp-konverter/`, …) with a
+  home page card. It opens the data converter in timestamp mode and explains
+  epoch time, seconds vs. milliseconds, code snippets and common pitfalls.
+- **Alias pages** – a registry entry can now run another tool's script with a
+  preset (`module`, `preset`, optional `listed => false` in
+  `config/tools.php`), so existing features get their own URL and text
+  without new JavaScript. Alias and parent tool link to each other first under
+  "Related tools".
+
 ### 🐛 Fixed
 - **QR code generator** – phone cameras could not read the codes, above all
   on the dark theme: the code filled the canvas edge to edge, without the

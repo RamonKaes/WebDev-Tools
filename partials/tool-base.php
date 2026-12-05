@@ -136,6 +136,11 @@ include __DIR__ . '/head.php';
           ['label' => 'RFC 8259', 'tooltip' => 'JSON Standard'],
           ['label' => $clientSideOnlyLabel, 'type' => 'security']
         ],
+        'unixTimestampConverter' => [
+          ['label' => 'POSIX', 'tooltip' => 'Unix time as defined in IEEE Std 1003.1'],
+          ['label' => 'ISO 8601', 'tooltip' => 'Date and time format'],
+          ['label' => $clientSideOnlyLabel, 'type' => 'security']
+        ],
         'stringEscaperTool' => [
           ['label' => $clientSideOnlyLabel, 'type' => 'security']
         ],
@@ -178,7 +183,15 @@ include __DIR__ . '/head.php';
     </div>
     <?php endif; ?>
     
-    <div id="tool-container" class="tool-container-inner mx-auto"></div>
+    <?php
+    // Alias pages run another tool's script in a preset state (see config/tools.php)
+    $toolModuleAttrs = '';
+    if (isset($toolConfig['module'])) {
+        $toolModuleAttrs = ' data-module="' . htmlspecialchars($toolConfig['module'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"'
+            . ' data-preset="' . htmlspecialchars(json_encode($toolConfig['preset'] ?? new stdClass(), JSON_UNESCAPED_SLASHES), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"';
+    }
+    ?>
+    <div id="tool-container" class="tool-container-inner mx-auto"<?= $toolModuleAttrs ?>></div>
 
     <?php include __DIR__ . '/related-tools.php'; ?>
 

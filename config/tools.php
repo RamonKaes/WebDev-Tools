@@ -136,6 +136,30 @@ return [
     'hasFeaturesSection' => true
   ],
 
+  // Alias page: its own URL and text, but it runs another tool's script.
+  // 'module' names the tool that script registers, 'preset' its starting state.
+  // An alias with 'listed' => false stays out of the sidebar.
+  'unixTimestampConverter' => [
+    'id' => 'unixTimestampConverter',
+    'slug' => 'unix-timestamp-converter',
+    'slugs' => [
+      'en' => 'unix-timestamp-converter',
+      'de' => 'unix-timestamp-konverter',
+      'es' => 'conversor-timestamp-unix',
+      'pt' => 'conversor-timestamp-unix',
+      'fr' => 'convertisseur-timestamp-unix',
+      'it' => 'convertitore-timestamp-unix'
+    ],
+    'category' => 'converters',
+    'icon' => 'bi-clock-history',
+    'jsModule' => 'tools/dataConverterTool.js',
+    'module' => 'dataConverterTool',
+    'preset' => ['conversionType' => 'timestampToDate'],
+    'features' => ['timestamp-to-date', 'date-to-timestamp', 'seconds-and-milliseconds', 'current-timestamp'],
+    'seoTemplate' => 'default',
+    'hasFeaturesSection' => true
+  ],
+
   'jwtDecoderTool' => [
     'id' => 'jwtDecoderTool',
     'slug' => 'jwt-decoder',

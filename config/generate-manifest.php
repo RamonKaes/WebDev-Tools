@@ -70,6 +70,12 @@ foreach ($toolsConfig as $toolId => $config) {
     'hasFeaturesSection' => $config['hasFeaturesSection'] ?? false,
     'hasAboutSection' => $config['hasAboutSection'] ?? false
     ];
+
+    // Alias pages run another tool's script with a starting state
+    if (isset($config['module'])) {
+        $manifest['tools'][$toolId]['module'] = $config['module'];
+        $manifest['tools'][$toolId]['preset'] = $config['preset'] ?? new stdClass();
+    }
 }
 
 $outputPath = __DIR__ . '/manifest.json';

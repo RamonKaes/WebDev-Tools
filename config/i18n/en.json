@@ -935,6 +935,16 @@
         "unknownType": "Unknown conversion type"
       }
     },
+    "unixTimestampConverter": {
+      "linkTitle": {
+        "card": "Convert Unix timestamps to dates and back online",
+        "nav": "Unix Timestamp Converter"
+      },
+      "toc_title": "Unix Timestamp Converter",
+      "h1_title": "Unix Timestamp Converter — Epoch to Date and Back",
+      "card_description": "Convert Unix timestamps to readable dates and dates back to epoch time, in seconds or milliseconds.",
+      "tool_description": "Convert a Unix timestamp (epoch time) into a readable UTC date, or turn a date into a timestamp. Works with seconds and milliseconds, shows the current timestamp live and runs entirely in your browser."
+    },
     "regexTesterTool": {
       "linkTitle": {
         "card": "Test and debug regular expressions online with highlighted matches",
@@ -1307,6 +1317,20 @@
       "keywords": "data converter, json to xml, xml to json, yaml converter, csv converter, timestamp converter, epoch converter",
       "meta_title": "JSON to CSV, XML & YAML Converter – Free, No Upload",
       "meta_description": "Convert data between JSON, CSV, XML and YAML or turn Unix timestamps into dates. Clear error messages, copy or download. Runs in your browser, no upload."
+    },
+    "unixTimestampConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Unix timestamp to date",
+        "Date to Unix timestamp",
+        "Seconds and milliseconds",
+        "Live current timestamp",
+        "UTC output",
+        "Auto-convert while typing"
+      ],
+      "keywords": "unix timestamp converter, epoch converter, timestamp to date, date to timestamp, epoch time, unix time, milliseconds to date",
+      "meta_title": "Unix Timestamp Converter – Epoch to Date, Free",
+      "meta_description": "Convert Unix timestamps to dates and dates to epoch time. Seconds or milliseconds, live current timestamp, UTC output. Runs in your browser, no upload."
     },
     "regexTesterTool": {
       "applicationCategory": "UtilityApplication",

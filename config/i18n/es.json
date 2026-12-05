@@ -935,6 +935,16 @@
         "unknownType": "Tipo de conversión desconocido"
       }
     },
+    "unixTimestampConverter": {
+      "linkTitle": {
+        "card": "Convertir timestamps Unix a fecha y viceversa online",
+        "nav": "Conversor de timestamp Unix"
+      },
+      "toc_title": "Conversor de timestamp Unix",
+      "h1_title": "Conversor de timestamp Unix — de tiempo epoch a fecha y viceversa",
+      "card_description": "Convierte timestamps Unix en fechas legibles y fechas en tiempo epoch, en segundos o milisegundos.",
+      "tool_description": "Convierte un timestamp Unix (tiempo epoch) en una fecha legible en UTC, o una fecha en timestamp. Admite segundos y milisegundos, muestra el timestamp actual en directo y funciona por completo en tu navegador."
+    },
     "regexTesterTool": {
       "features_title": "Características",
       "pattern_label": "Patrón de Expresión Regular",
@@ -1305,6 +1315,20 @@
       "applicationCategory": "UtilityApplication",
       "meta_title": "Convertir JSON a CSV, XML y YAML – Gratis y sin Subir",
       "meta_description": "Convierte datos entre JSON, CSV, XML y YAML o pasa timestamps Unix a fechas. Errores claros, copia o descarga el resultado. Todo ocurre en tu navegador."
+    },
+    "unixTimestampConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Timestamp Unix a fecha",
+        "Fecha a timestamp Unix",
+        "Segundos y milisegundos",
+        "Timestamp actual en directo",
+        "Salida en UTC",
+        "Conversión automática al escribir"
+      ],
+      "keywords": "conversor timestamp unix, convertir timestamp a fecha, epoch a fecha, tiempo unix, fecha a timestamp, milisegundos a fecha",
+      "meta_title": "Conversor de timestamp Unix – epoch a fecha, gratis",
+      "meta_description": "Convierte timestamps Unix a fecha y fechas a tiempo epoch. Segundos o milisegundos, timestamp actual en directo, salida en UTC. En tu navegador, sin subir nada."
     },
     "sampleHelloWorld": {
       "keywords": "herramienta de ejemplo, herramienta demo, hello world, transformación de texto, plantilla de desarrollador",

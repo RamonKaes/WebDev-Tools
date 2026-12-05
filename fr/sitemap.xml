@@ -29,6 +29,10 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://webdev-tools.info/fr/convertisseur-timestamp-unix/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://webdev-tools.info/fr/echappeur-chaines/</loc>
     <changefreq>weekly</changefreq>
   </url>

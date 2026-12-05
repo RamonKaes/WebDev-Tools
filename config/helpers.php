@@ -498,6 +498,10 @@ function getNavigationStructure(string $lang = 'en'): array
     ];
 
     foreach ($toolsConfig as $toolId => $config) {
+        // Alias pages can opt out of the sidebar (see config/tools.php)
+        if (($config['listed'] ?? true) === false) {
+            continue;
+        }
         $category = $config['category'] ?? 'utilities';
         if (isset($navigation[$category])) {
           // Use localized slug if available, otherwise use default slug

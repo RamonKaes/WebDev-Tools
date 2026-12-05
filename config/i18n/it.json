@@ -935,6 +935,16 @@
         "unknownType": "Tipo di conversione sconosciuto"
       }
     },
+    "unixTimestampConverter": {
+      "linkTitle": {
+        "card": "Convertire timestamp Unix in data e viceversa online",
+        "nav": "Convertitore di timestamp Unix"
+      },
+      "toc_title": "Convertitore di timestamp Unix",
+      "h1_title": "Convertitore di timestamp Unix — da tempo epoch a data e viceversa",
+      "card_description": "Converti timestamp Unix in date leggibili e date in tempo epoch, in secondi o millisecondi.",
+      "tool_description": "Converte un timestamp Unix (tempo epoch) in una data leggibile in UTC, o una data in timestamp. Supporta secondi e millisecondi, mostra il timestamp attuale in tempo reale e funziona interamente nel browser."
+    },
     "regexTesterTool": {
       "linkTitle": {
         "card": "Testare e fare il debug di espressioni regolari online",
@@ -1307,6 +1317,20 @@
       "keywords": "convertitore dati, json a xml, xml a json, convertitore yaml, convertitore csv, convertitore timestamp, convertitore epoch",
       "meta_title": "Convertitore di Dati – JSON, CSV, XML, YAML e Timestamp",
       "meta_description": "Converti dati tra JSON, CSV, XML e YAML o trasforma timestamp Unix in date. Errori chiari, copia o scarica il risultato. Tutto resta nel tuo browser."
+    },
+    "unixTimestampConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Timestamp Unix in data",
+        "Data in timestamp Unix",
+        "Secondi e millisecondi",
+        "Timestamp attuale in tempo reale",
+        "Risultato in UTC",
+        "Conversione automatica durante la digitazione"
+      ],
+      "keywords": "convertitore timestamp unix, timestamp in data, epoch in data, tempo unix, data in timestamp, millisecondi in data",
+      "meta_title": "Convertitore timestamp Unix – epoch in data, gratis",
+      "meta_description": "Converti un timestamp Unix in data e una data in tempo epoch. Secondi o millisecondi, timestamp attuale in tempo reale, risultato in UTC. Nel browser, senza upload."
     },
     "regexTesterTool": {
       "applicationCategory": "UtilityApplication",

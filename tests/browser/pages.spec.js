@@ -62,9 +62,9 @@ test.describe('every page in the sitemap', () => {
   }
 });
 
-test('the sitemap covers all 20 tools in all 6 languages', () => {
-  // 20 tools plus start page and about page per language
-  expect(sitemapPaths()).toHaveLength(22 * 6);
+test('the sitemap covers all 20 tools and the alias page in all 6 languages', () => {
+  // 20 tools, the Unix timestamp converter alias, start page and about page per language
+  expect(sitemapPaths()).toHaveLength(23 * 6);
 });
 
 test('the build ships only the translations from config/i18n', () => {

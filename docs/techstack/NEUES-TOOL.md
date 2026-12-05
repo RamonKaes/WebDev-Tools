@@ -254,6 +254,19 @@ bash build.sh && npm run test:browser   # braucht apache2 + libapache2-mod-php, 
 
 ---
 
+## Alias-Seite statt neuem Tool
+
+Steckt die gesuchte Funktion schon als Modus in einem Tool (Beispiel: Unix-Timestamp im Datenkonverter), bekommt sie eine eigene Seite ohne eigenes JS:
+
+- `config/tools.php`: eigener Eintrag mit eigener ID und Slugs, `jsModule` des Eltern-Tools, dazu `'module' => '<Eltern-ID>'` und `'preset' => [...]` (Startzustand). `'listed' => false` hält die Seite aus der Seitenleiste.
+- `partials/tool-base.php` schreibt `data-module` und `data-preset` an `#tool-container`; `tool-loader.js` öffnet damit das Eltern-Tool als `open(container, { preset })`.
+- Das Eltern-Tool muss das Preset auswerten (Vorbild: `conversionType` in `dataConverterTool.js`).
+- Seiten, i18n (`tools.<aliasId>.*`, `seo.<aliasId>.*`), Manifest, Sitemaps und `build.sh` (Ordnerliste) wie bei einem neuen Tool. Der Seitentext muss eigenständig sein, sonst droht Duplicate Content.
+- „Verwandte Tools“ verlinkt Alias und Eltern-Tool automatisch gegenseitig zuerst.
+- Tests: Preset-Test im Test des Eltern-Tools, Normalfall in `tools.spec.js`, Seitenzahl in `pages.spec.js`.
+
+---
+
 ## 8. Checkliste
 
 - [ ] `config/tools.php`, `tool-loader.js` (Fallback), `build.sh` (Tool-Ordner), ggf. `eslint.config.js` / `bootstrap-custom.scss`

@@ -29,6 +29,10 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://webdev-tools.info/pt/conversor-timestamp-unix/</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://webdev-tools.info/pt/escapador-strings/</loc>
     <changefreq>weekly</changefreq>
   </url>

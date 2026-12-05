@@ -5,8 +5,9 @@ declare(strict_types=1);
 /**
  * Related Tools Block
  *
- * Links up to four other tools: same category first, then the rest of the
- * registry in its declared order, so the selection is stable across builds.
+ * Links up to four other tools: alias pages and the tool they run first, then
+ * the same category, then the rest of the registry in its declared order, so
+ * the selection is stable across builds.
  *
  * Expects from tool-base.php: $toolId, $toolConfig, $lang, $i18nData
  */
@@ -32,7 +33,18 @@ foreach ($rotatedIds as $candidateId) {
     }
 }
 
-$relatedToolIds = array_slice(array_merge($sameCategoryIds, $otherCategoryIds), 0, $relatedToolsLimit);
+// Alias pages and the tool whose script they run link to each other first
+$familyModule = $toolConfig['module'] ?? $toolId;
+$familyIds = array_values(array_filter(
+    $rotatedIds,
+    fn($candidateId) => ($allTools[$candidateId]['module'] ?? $candidateId) === $familyModule
+));
+
+$relatedToolIds = array_slice(
+    array_values(array_unique(array_merge($familyIds, $sameCategoryIds, $otherCategoryIds))),
+    0,
+    $relatedToolsLimit
+);
 $relatedHeading = $i18nData['common']['related_tools'] ?? 'Related tools';
 
 if ($relatedToolIds) :

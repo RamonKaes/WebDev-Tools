@@ -209,6 +209,15 @@ describe('CodeFormatterTool – CSS minify', () => {
     expect(await format(c, "/* it's */ .a > .b , .c { color: #fff; }")).toBe('.a>.b,.c{color:#fff}');
   });
 
+  test('removes the space before a colon in declarations', async () => {
+    expect(await format(c, '.a { color : #fff ; --gap : 1rem }')).toBe('.a{color:#fff;--gap:1rem}');
+  });
+
+  test('keeps the space before a colon in selectors ("a :hover" is a descendant)', async () => {
+    expect(await format(c, 'a :hover { color : red }')).toBe('a :hover{color:red}');
+    expect(await format(c, '.x { a :hover { color : red } }')).toBe('.x{a :hover{color:red}}');
+  });
+
   test('preserves colon spacing inside string values', async () => {
     const result = await format(c, 'p::before { content: "key: value"; }');
     expect(result).toContain('"key: value"');

@@ -78,7 +78,7 @@ HTML
 <ul>
   <li><strong>Behalten Sie das Original.</strong> Bearbeiten Sie die lesbare Datei und minifizieren Sie eine Kopie. Dieses Tool erzeugt keine Source Maps; Build-Tools können eine <code>.map</code>-Datei schreiben, damit die DevTools Ihre Originalzeilen statt einer langen Zeile zeigen.</li>
   <li><strong>Auch Lizenzkommentare verschwinden.</strong> Kommentare, die mit <code>/*!</code> beginnen, werden wie alle anderen entfernt. Verlangt eine Lizenz den Hinweis, fügen Sie ihn von Hand wieder ein.</li>
-  <li><strong>Leerzeichen vor dem Doppelpunkt.</strong> Schreiben Sie <code>color : #fff</code>, bleibt das Leerzeichen vor dem Doppelpunkt stehen (<code>a{color :#fff}</code>), weil sein Entfernen Selektoren wie <code>div :first-child</code> zerstören würde. Ohne dieses Leerzeichen geschrieben, sparen Sie das Byte.</li>
+  <li><strong>Leerzeichen vor dem Doppelpunkt.</strong> In Deklarationen fällt es weg: Aus <code>color : #fff</code> wird <code>color:#fff</code>. In Selektoren bleibt es stehen, denn <code>div :first-child</code> (jedes erste Kind innerhalb eines div) bedeutet etwas anderes als <code>div:first-child</code>.</li>
 </ul>
 HTML
     ]

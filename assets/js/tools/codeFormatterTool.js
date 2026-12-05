@@ -170,7 +170,10 @@
           .replace(/\s+/g, ' ')
           .replace(/\s*([{};,>~])\s*/g, '$1')
           .replace(/([:(])\s+/g, '$1')
-          .replace(/\s+\)/g, ')');
+          .replace(/\s+\)/g, ')')
+          // "color : red" -> "color:red", but only in declarations: in a
+          // selector, "a :hover" (descendant) differs from "a:hover"
+          .replace(/([{;][-\w]+) :(?=[^{}]*[;}])/g, '$1:');
         const tokens = code.match(/\/\*[\s\S]*?(?:\*\/|$)|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|[^"'/]+|["'/]/g) || [];
         let out = '';
         let css = '';

@@ -204,6 +204,12 @@ if (!isset($assetPrefix)) {
     /* Build hash for cache busting (manifest version = content hash) */
     window.BUILD_HASH = '<?= $buildHash ?>';
   </script>
+  <?php
+  // footer.php skips its fallback copy of the translations when this is set
+  if (!defined('I18N_INLINED')) {
+      define('I18N_INLINED', true);
+  }
+  ?>
   
   <script src="<?= assetSrc('js/helpers.js') ?>"></script>
   <script src="<?= assetSrc('js/icon-system.js') ?>"></script>

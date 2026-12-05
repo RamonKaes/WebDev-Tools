@@ -13,7 +13,10 @@
   <?php
   // Pages that do not use head.php (start, about, imprint, privacy) get the same
   // preloaded translations and build hash, so i18n.js never falls back to an
-  // unversioned localStorage cache or an unversioned fetch
+  // unversioned localStorage cache or an unversioned fetch. Pages that already
+  // inlined them (head.php, error-template.php) skip this: the translations are
+  // ~80 KB and were sent twice before.
+  if (!defined('I18N_INLINED')) :
   $footerLang = $lang ?? 'en';
   $footerI18nData = (isset($i18nData) && is_array($i18nData) && $i18nData) ? $i18nData : loadI18n($footerLang);
   $footerBuildHash = getManifest()['version'] ?? '1.0.0';
@@ -28,4 +31,5 @@
       window.BUILD_HASH = '<?= htmlspecialchars($footerBuildHash, ENT_QUOTES, 'UTF-8') ?>';
     }
   </script>
+  <?php endif; ?>
   <script src="<?= assetSrc('js/i18n.js') ?>"></script>

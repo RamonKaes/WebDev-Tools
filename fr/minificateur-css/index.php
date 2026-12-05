@@ -78,7 +78,7 @@ HTML
 <ul>
   <li><strong>Gardez l’original.</strong> Modifiez le fichier lisible et minifiez une copie. Cet outil ne crée pas de source maps ; les outils de build peuvent écrire un fichier <code>.map</code> pour que les DevTools affichent vos lignes d’origine au lieu d’une seule longue ligne.</li>
   <li><strong>Les commentaires de licence disparaissent aussi.</strong> Les commentaires qui commencent par <code>/*!</code> sont supprimés comme les autres. Si une licence impose la mention, rajoutez-la à la main.</li>
-  <li><strong>Espace avant les deux-points.</strong> Si vous écrivez <code>color : #fff</code>, l’espace avant les deux-points reste (<code>a{color :#fff}</code>), car la supprimer casserait des sélecteurs comme <code>div :first-child</code>. Écrivez vos déclarations sans cette espace pour gagner l’octet.</li>
+  <li><strong>Espace avant les deux-points.</strong> Dans les déclarations, elle disparaît : <code>color : #fff</code> devient <code>color:#fff</code>. Dans les sélecteurs, elle reste, car <code>div :first-child</code> (tout premier enfant à l’intérieur d’un div) ne veut pas dire la même chose que <code>div:first-child</code>.</li>
 </ul>
 HTML
     ]

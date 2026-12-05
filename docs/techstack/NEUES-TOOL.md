@@ -263,6 +263,7 @@ Steckt die gesuchte Funktion schon als Modus in einem Tool (Beispiel: Unix-Times
 - Das Eltern-Tool muss das Preset auswerten (Vorbild: `conversionType` in `dataConverterTool.js`).
 - Seiten, i18n (`tools.<aliasId>.*`, `seo.<aliasId>.*`), Manifest, Sitemaps und `build.sh` (Ordnerliste) wie bei einem neuen Tool. Der Seitentext muss eigenständig sein, sonst droht Duplicate Content.
 - „Verwandte Tools“ verlinkt Alias und Eltern-Tool automatisch gegenseitig zuerst.
+- Die Sidebar rückt Aliase unter dem Eltern-Tool ein; die Startseiten-Kachel des Eltern-Tools (`partials/tool-card.php`) listet sie im Footer mit `linkTitle.short`.
 - Tests: Preset-Test im Test des Eltern-Tools, Normalfall in `tools.spec.js`, Seitenzahl in `pages.spec.js`.
 
 ---

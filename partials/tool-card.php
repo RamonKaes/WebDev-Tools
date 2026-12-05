@@ -36,18 +36,20 @@ $cardAliases = array_keys(array_filter(
                 <p class="card-text text-secondary flex-grow-1">
                   <?= htmlspecialchars($cardData['card_description'] ?? '', ENT_QUOTES, 'UTF-8') ?>
                 </p>
-                <?php if ($cardAliases) : ?>
-                <ul class="list-inline small mb-0 tool-card-aliases">
-                    <?php foreach ($cardAliases as $aliasId) :
+              </div>
+              <?php if ($cardAliases) : ?>
+              <div class="card-footer bg-transparent tool-card-aliases">
+                <ul class="list-inline small mb-0">
+                  <?php foreach ($cardAliases as $aliasId) :
                         $aliasData = $tools[$aliasId] ?? [];
                         $aliasIcon = getAllTools()[$aliasId]['icon'] ?? 'bi-arrow-return-right';
                         ?>
                   <li class="list-inline-item">
-                    <a href="<?= getToolUrl($aliasId, $lang) ?>" data-tool-id="<?= htmlspecialchars($aliasId, ENT_QUOTES, 'UTF-8') ?>" title="<?= htmlspecialchars($aliasData['linkTitle']['card'] ?? $aliasData['toc_title'] ?? $aliasId, ENT_QUOTES, 'UTF-8') ?>"><i class="bi <?= htmlspecialchars($aliasIcon, ENT_QUOTES, 'UTF-8') ?> me-1" aria-hidden="true"></i><?= htmlspecialchars($aliasData['toc_title'] ?? $aliasId, ENT_QUOTES, 'UTF-8') ?></a>
+                    <a href="<?= getToolUrl($aliasId, $lang) ?>" data-tool-id="<?= htmlspecialchars($aliasId, ENT_QUOTES, 'UTF-8') ?>" title="<?= htmlspecialchars($aliasData['linkTitle']['card'] ?? $aliasData['toc_title'] ?? $aliasId, ENT_QUOTES, 'UTF-8') ?>"><i class="bi <?= htmlspecialchars($aliasIcon, ENT_QUOTES, 'UTF-8') ?> me-1" aria-hidden="true"></i><?= htmlspecialchars($aliasData['linkTitle']['short'] ?? $aliasData['toc_title'] ?? $aliasId, ENT_QUOTES, 'UTF-8') ?></a>
                   </li>
-                    <?php endforeach; ?>
+                  <?php endforeach; ?>
                 </ul>
-                <?php endif; ?>
               </div>
+              <?php endif; ?>
             </div>
           </div>

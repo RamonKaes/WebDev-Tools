@@ -872,6 +872,50 @@
       "errorTerserLoad": "Impossibile caricare la libreria Terser. Controlla la connessione a internet.",
       "errorMinifyDetail": "Minificazione non riuscita: {message}"
     },
+    "sqlFormatter": {
+      "toc_title": "Formattatore SQL",
+      "h1_title": "Formattatore SQL — rendi leggibili le query lunghe",
+      "card_description": "Formatta le query SQL con una clausola per riga, parole chiave in maiuscolo e JOIN, condizioni e subquery indentati.",
+      "tool_description": "Formatta le query SQL con una clausola per riga, parole chiave in maiuscolo e indentazione per JOIN, condizioni e subquery. Scegli 2 spazi, 4 spazi o tab; tutto funziona nel tuo browser.",
+      "linkTitle": {
+        "card": "Formattare e abbellire query SQL online",
+        "nav": "Formattatore SQL",
+        "short": "Formattare SQL"
+      }
+    },
+    "htmlFormatter": {
+      "toc_title": "Formattatore HTML",
+      "h1_title": "Formattatore HTML — Formatta e indenta l’HTML online",
+      "card_description": "Formatta HTML disordinato o minificato con un’indentazione pulita di 2 o 4 spazi o tabulazione, oppure minificalo.",
+      "tool_description": "Incolla l’HTML e ottieni un tag per riga, indentato con 2 spazi, 4 spazi o una tabulazione. Passa a Minifica per togliere commenti e a capo; tutto funziona nel tuo browser.",
+      "linkTitle": {
+        "card": "Formattare e indentare codice HTML online",
+        "nav": "Formattatore HTML",
+        "short": "Formattare HTML"
+      }
+    },
+    "cssMinifier": {
+      "toc_title": "Minificatore CSS",
+      "h1_title": "Minificatore CSS — Minificare CSS senza rovinare le stringhe",
+      "card_description": "Minificare CSS togliendo commenti e spazi, oppure riformattare CSS minificato per renderlo di nuovo leggibile.",
+      "tool_description": "Incolla il tuo foglio di stile per minificare il CSS: commenti e spazi inutili spariscono senza toccare i valori testuali. Passa ad Abbellisci per rileggere CSS minificato; tutto funziona nel tuo browser.",
+      "linkTitle": {
+        "card": "Minificare CSS online e riformattarlo",
+        "nav": "Minificatore CSS",
+        "short": "Minificare CSS"
+      }
+    },
+    "jsMinifier": {
+      "toc_title": "Minificatore JavaScript",
+      "h1_title": "Minificare JavaScript — file JS più leggeri con Terser",
+      "card_description": "Minifica JavaScript con Terser: rimuove spazi, commenti e codice morto senza toccare i nomi. Funziona nel tuo browser.",
+      "tool_description": "Incolla il tuo JavaScript e riducilo con Terser: spazi, commenti e codice irraggiungibile vengono rimossi, mentre i nomi delle variabili restano leggibili. Il codice viene elaborato nel tuo browser e non viene mai caricato.",
+      "linkTitle": {
+        "card": "Minificare JavaScript online con Terser",
+        "nav": "Minificatore JavaScript",
+        "short": "Minificare JS"
+      }
+    },
     "dataConverterTool": {
       "linkTitle": {
         "card": "Convertire tra formati di dati e timestamp",
@@ -938,12 +982,46 @@
     "unixTimestampConverter": {
       "linkTitle": {
         "card": "Convertire timestamp Unix in data e viceversa online",
-        "nav": "Convertitore di timestamp Unix"
+        "nav": "Convertitore di timestamp Unix",
+        "short": "Timestamp Unix"
       },
       "toc_title": "Convertitore di timestamp Unix",
       "h1_title": "Convertitore di timestamp Unix — da tempo epoch a data e viceversa",
       "card_description": "Converti timestamp Unix in date leggibili e date in tempo epoch, in secondi o millisecondi.",
       "tool_description": "Converte un timestamp Unix (tempo epoch) in una data leggibile in UTC, o una data in timestamp. Supporta secondi e millisecondi, mostra il timestamp attuale in tempo reale e funziona interamente nel browser."
+    },
+    "csvToJsonConverter": {
+      "toc_title": "Convertitore da CSV a JSON",
+      "h1_title": "Convertitore da CSV a JSON — trasforma le tabelle in oggetti JSON",
+      "card_description": "Converti un CSV in un array JSON con virgola, punto e virgola o tabulazione come separatore e l’intestazione come chiavi.",
+      "tool_description": "Incolla un CSV da Excel, Google Fogli o da un export del database e ottieni un array JSON con un oggetto per riga. Scegli separatore e intestazione; tutto funziona nel tuo browser.",
+      "linkTitle": {
+        "card": "Convertire CSV in JSON online",
+        "nav": "Convertitore da CSV a JSON",
+        "short": "CSV → JSON"
+      }
+    },
+    "jsonYamlConverter": {
+      "toc_title": "Convertitore JSON YAML",
+      "h1_title": "Convertitore JSON YAML — convertire JSON in YAML e viceversa",
+      "card_description": "Converti JSON in YAML pulito per Kubernetes, docker-compose o GitHub Actions, e YAML di nuovo in JSON.",
+      "tool_description": "Incolla del JSON e ottieni YAML in stile a blocchi con virgolette sicure, oppure passa a YAML → JSON per trasformare un file di configurazione in JSON. Tutto funziona nel tuo browser, nulla viene caricato.",
+      "linkTitle": {
+        "card": "Convertire JSON in YAML e YAML in JSON online",
+        "nav": "Convertitore JSON YAML",
+        "short": "JSON ↔ YAML"
+      }
+    },
+    "xmlToJsonConverter": {
+      "toc_title": "Convertitore da XML a JSON",
+      "h1_title": "Convertitore da XML a JSON — attributi, array e CDATA gestiti",
+      "card_description": "Converti XML in JSON con attributi, elementi ripetuti come array e CDATA, ideale per risposte SOAP, feed RSS e FatturaPA.",
+      "tool_description": "Incolla l’XML e ottieni un JSON leggibile: gli attributi vanno in @attributes, gli elementi ripetuti diventano array e gli spazi dell’indentazione vengono ignorati. La conversione avviene interamente nel tuo browser, senza caricare nulla.",
+      "linkTitle": {
+        "card": "Convertire XML in JSON online",
+        "nav": "Convertitore da XML a JSON",
+        "short": "XML → JSON"
+      }
     },
     "regexTesterTool": {
       "linkTitle": {
@@ -1304,6 +1382,62 @@
       "meta_title": "Formattatore di Codice – HTML, CSS, JS, XML e SQL",
       "meta_description": "Incolla HTML, CSS, JavaScript, XML o SQL disordinato e ottieni codice pulito con l'indentazione che preferisci, o minificalo. Formatta mentre scrivi."
     },
+    "sqlFormatter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Abbellire SQL",
+        "Parole chiave in maiuscolo",
+        "JOIN e subquery indentati",
+        "2 spazi, 4 spazi o tab",
+        "Modalità minify SQL",
+        "Funziona nel browser"
+      ],
+      "keywords": "formattare sql, formattatore sql, formattare query sql, abbellire sql, indentare sql, sql beautifier, minify sql",
+      "meta_title": "Formattare SQL online – Formattatore SQL",
+      "meta_description": "Formattare SQL con una clausola per riga: parole chiave in maiuscolo, JOIN e subquery indentati. Funziona nel tuo browser, senza caricare le tue query."
+    },
+    "htmlFormatter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Formattare HTML",
+        "Indentazione 2 o 4 spazi, tabulazione",
+        "Elementi vuoti e tag SVG",
+        "Minificare HTML",
+        "Copia e download",
+        "Funziona nel browser"
+      ],
+      "keywords": "formattare html, formattatore html, indentare html, abbellire html, html beautifier, rendere leggibile html, minificare html",
+      "meta_title": "Formattare HTML – Formattatore e beautifier online",
+      "meta_description": "Formattare HTML online: indenta HTML disordinato o minificato con 2 o 4 spazi o tabulazione, oppure minificalo. Funziona nel tuo browser, nessun upload."
+    },
+    "cssMinifier": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Minificare CSS",
+        "Rimuovere commenti CSS",
+        "Ridurre gli spazi",
+        "Sicuro con le stringhe",
+        "Riformattare CSS minificato",
+        "Copia o scarica come .css"
+      ],
+      "keywords": "minificare css, minificatore css, comprimere css, ridurre css, rimuovere commenti css, formattare css, deminificare css",
+      "meta_title": "Minificare CSS online – Minificatore CSS sicuro",
+      "meta_description": "Minificare CSS online: togli commenti e spazi senza rovinare i valori testuali, oppure riformatta il CSS minificato. Funziona nel browser, senza caricare nulla."
+    },
+    "jsMinifier": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Minificazione JavaScript con Terser",
+        "Rimuove spazi e commenti",
+        "Rimuove il codice morto",
+        "Nomi leggibili (senza mangling)",
+        "Copia e scarica come .js",
+        "Funziona nel browser"
+      ],
+      "keywords": "minificare javascript, minificatore js, comprimere javascript, ridurre javascript, terser online, rimuovere commenti javascript, js minifier",
+      "meta_title": "Minificare JavaScript – minificatore JS con Terser",
+      "meta_description": "Minificare JavaScript con Terser: rimuove spazi, commenti e codice morto, i nomi restano leggibili. Funziona nel tuo browser, nessun upload del codice."
+    },
     "dataConverterTool": {
       "applicationCategory": "UtilityApplication",
       "featureList": [
@@ -1331,6 +1465,48 @@
       "keywords": "convertitore timestamp unix, timestamp in data, epoch in data, tempo unix, data in timestamp, millisecondi in data",
       "meta_title": "Convertitore timestamp Unix – epoch in data, gratis",
       "meta_description": "Converti un timestamp Unix in data e una data in tempo epoch. Secondi o millisecondi, timestamp attuale in tempo reale, risultato in UTC. Nel browser, senza upload."
+    },
+    "csvToJsonConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "CSV in array JSON",
+        "Virgola, punto e virgola o tabulazione",
+        "Intestazione come chiavi",
+        "Virgolette secondo la RFC 4180",
+        "Rientro regolabile",
+        "JSON in CSV nello stesso strumento"
+      ],
+      "keywords": "convertire csv in json, csv in json, convertitore csv json, csv in json online, excel csv in json, csv punto e virgola, tsv in json",
+      "meta_title": "Convertire CSV in JSON online – senza upload",
+      "meta_description": "Convertire CSV in JSON online: virgola, punto e virgola o tabulazione, intestazione come chiavi, virgolette RFC 4180. Funziona nel browser, senza upload."
+    },
+    "jsonYamlConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Da JSON a YAML",
+        "Da YAML a JSON",
+        "YAML a blocchi con 2 spazi",
+        "Virgolette sicure per stringhe ambigue",
+        "Commenti e liste annidate nello YAML",
+        "Indentazione JSON regolabile"
+      ],
+      "keywords": "convertire json in yaml, convertitore json yaml, yaml in json, json in yaml, convertire yaml in json, kubernetes yaml, docker compose yaml",
+      "meta_title": "Convertire JSON in YAML – e YAML in JSON, gratis",
+      "meta_description": "Convertire JSON in YAML per Kubernetes, docker-compose e GitHub Actions, e anche YAML in JSON. Virgolette sicure, liste. Nel tuo browser, senza upload."
+    },
+    "xmlToJsonConverter": {
+      "applicationCategory": "UtilityApplication",
+      "featureList": [
+        "Conversione da XML a JSON",
+        "Attributi in @attributes",
+        "Elementi ripetuti come array",
+        "Supporto CDATA e namespace",
+        "Indentazione regolabile",
+        "Conversione automatica durante la digitazione"
+      ],
+      "keywords": "convertire xml in json, xml in json, convertitore xml json, trasformare xml in json, soap in json, rss in json, xml to json online",
+      "meta_title": "Convertire XML in JSON online – gratis e privato",
+      "meta_description": "Convertire XML in JSON online: attributi in @attributes, elementi ripetuti come array, CDATA e namespace gestiti. Funziona nel browser, senza upload."
     },
     "regexTesterTool": {
       "applicationCategory": "UtilityApplication",

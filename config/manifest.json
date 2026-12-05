@@ -1,5 +1,5 @@
 {
-    "version": "78fdd54833627738",
+    "version": "ee32df9a274ae613",
     "tools": {
         "base64EncoderDecoder": {
             "id": "base64EncoderDecoder",
@@ -117,6 +117,120 @@
             "hasFeaturesSection": true,
             "hasAboutSection": false
         },
+        "sqlFormatter": {
+            "id": "sqlFormatter",
+            "slug": "sql-formatter",
+            "slugs": {
+                "en": "sql-formatter",
+                "de": "sql-formatierer",
+                "es": "formateador-sql",
+                "pt": "formatador-sql",
+                "fr": "formateur-sql",
+                "it": "formattatore-sql"
+            },
+            "url": "/sql-formatter/",
+            "category": "formatters",
+            "icon": "bi-filetype-sql",
+            "jsPath": "/assets/js/tools/codeFormatterTool.js",
+            "externalLibraries": [],
+            "features": [
+                "sql-beautify",
+                "sql-minify",
+                "indentation"
+            ],
+            "hasFeaturesSection": true,
+            "hasAboutSection": false,
+            "module": "codeFormatterTool",
+            "preset": {
+                "language": "sql",
+                "mode": "beautify"
+            }
+        },
+        "htmlFormatter": {
+            "id": "htmlFormatter",
+            "slug": "html-formatter",
+            "slugs": {
+                "en": "html-formatter",
+                "de": "html-formatierer",
+                "es": "formateador-html",
+                "pt": "formatador-html",
+                "fr": "formateur-html",
+                "it": "formattatore-html"
+            },
+            "url": "/html-formatter/",
+            "category": "formatters",
+            "icon": "bi-filetype-html",
+            "jsPath": "/assets/js/tools/codeFormatterTool.js",
+            "externalLibraries": [],
+            "features": [
+                "html-beautify",
+                "html-minify",
+                "indentation"
+            ],
+            "hasFeaturesSection": true,
+            "hasAboutSection": false,
+            "module": "codeFormatterTool",
+            "preset": {
+                "language": "html",
+                "mode": "beautify"
+            }
+        },
+        "cssMinifier": {
+            "id": "cssMinifier",
+            "slug": "css-minifier",
+            "slugs": {
+                "en": "css-minifier",
+                "de": "css-minifier",
+                "es": "minificador-css",
+                "pt": "minificador-css",
+                "fr": "minificateur-css",
+                "it": "minificatore-css"
+            },
+            "url": "/css-minifier/",
+            "category": "formatters",
+            "icon": "bi-filetype-css",
+            "jsPath": "/assets/js/tools/codeFormatterTool.js",
+            "externalLibraries": [],
+            "features": [
+                "css-minify",
+                "css-beautify"
+            ],
+            "hasFeaturesSection": true,
+            "hasAboutSection": false,
+            "module": "codeFormatterTool",
+            "preset": {
+                "language": "css",
+                "mode": "minify"
+            }
+        },
+        "jsMinifier": {
+            "id": "jsMinifier",
+            "slug": "js-minifier",
+            "slugs": {
+                "en": "js-minifier",
+                "de": "js-minifier",
+                "es": "minificador-js",
+                "pt": "minificador-js",
+                "fr": "minificateur-js",
+                "it": "minificatore-js"
+            },
+            "url": "/js-minifier/",
+            "category": "formatters",
+            "icon": "bi-filetype-js",
+            "jsPath": "/assets/js/tools/codeFormatterTool.js",
+            "externalLibraries": [],
+            "features": [
+                "js-minify-terser",
+                "js-beautify"
+            ],
+            "hasFeaturesSection": true,
+            "hasAboutSection": false,
+            "module": "codeFormatterTool",
+            "preset": {
+                "language": "javascript",
+                "mode": "minify"
+            }
+        },
         "pxToRemConverter": {
             "id": "pxToRemConverter",
             "slug": "px-to-rem-converter",
@@ -192,6 +306,91 @@
             "module": "dataConverterTool",
             "preset": {
                 "conversionType": "timestampToDate"
+            }
+        },
+        "csvToJsonConverter": {
+            "id": "csvToJsonConverter",
+            "slug": "csv-to-json",
+            "slugs": {
+                "en": "csv-to-json",
+                "de": "csv-zu-json",
+                "es": "csv-a-json",
+                "pt": "csv-para-json",
+                "fr": "csv-en-json",
+                "it": "csv-in-json"
+            },
+            "url": "/csv-to-json/",
+            "category": "converters",
+            "icon": "bi-filetype-csv",
+            "jsPath": "/assets/js/tools/dataConverterTool.js",
+            "externalLibraries": [],
+            "features": [
+                "csv-to-json",
+                "delimiter-options",
+                "header-row",
+                "json-to-csv"
+            ],
+            "hasFeaturesSection": true,
+            "hasAboutSection": false,
+            "module": "dataConverterTool",
+            "preset": {
+                "conversionType": "csvToJson"
+            }
+        },
+        "jsonYamlConverter": {
+            "id": "jsonYamlConverter",
+            "slug": "json-yaml-converter",
+            "slugs": {
+                "en": "json-yaml-converter",
+                "de": "json-yaml-konverter",
+                "es": "conversor-json-yaml",
+                "pt": "conversor-json-yaml",
+                "fr": "convertisseur-json-yaml",
+                "it": "convertitore-json-yaml"
+            },
+            "url": "/json-yaml-converter/",
+            "category": "converters",
+            "icon": "bi-filetype-yml",
+            "jsPath": "/assets/js/tools/dataConverterTool.js",
+            "externalLibraries": [],
+            "features": [
+                "json-to-yaml",
+                "yaml-to-json",
+                "indentation"
+            ],
+            "hasFeaturesSection": true,
+            "hasAboutSection": false,
+            "module": "dataConverterTool",
+            "preset": {
+                "conversionType": "jsonToYaml"
+            }
+        },
+        "xmlToJsonConverter": {
+            "id": "xmlToJsonConverter",
+            "slug": "xml-to-json",
+            "slugs": {
+                "en": "xml-to-json",
+                "de": "xml-zu-json",
+                "es": "xml-a-json",
+                "pt": "xml-para-json",
+                "fr": "xml-en-json",
+                "it": "xml-in-json"
+            },
+            "url": "/xml-to-json/",
+            "category": "converters",
+            "icon": "bi-filetype-xml",
+            "jsPath": "/assets/js/tools/dataConverterTool.js",
+            "externalLibraries": [],
+            "features": [
+                "xml-to-json",
+                "attributes",
+                "json-to-xml"
+            ],
+            "hasFeaturesSection": true,
+            "hasAboutSection": false,
+            "module": "dataConverterTool",
+            "preset": {
+                "conversionType": "xmlToJson"
             }
         },
         "jwtDecoderTool": {

@@ -116,6 +116,45 @@ test('unix-timestamp-converter starts in timestamp mode and converts both ways',
   await expect(page.locator('#outputData')).toHaveValue('1700000000');
 });
 
+// The other alias pages: each opens its parent tool in the preset state and works there
+const DATA_ALIASES = [
+  { slug: 'csv-to-json', type: 'csvToJson', input: 'name,age\nAda,36', check: (out) => expect(JSON.parse(out)[0].name).toBe('Ada') },
+  { slug: 'json-yaml-converter', type: 'jsonToYaml', input: '{"name":"Ada"}', check: (out) => expect(out.trim()).toBe('name: Ada') },
+  { slug: 'xml-to-json', type: 'xmlToJson', input: '<person><name>Ada</name></person>', check: (out) => expect(out).toContain('"Ada"') },
+];
+
+for (const alias of DATA_ALIASES) {
+  test(`${alias.slug} starts the data converter in ${alias.type}`, async ({ page }) => {
+    await openTool(page, alias.slug);
+    await expect(page.locator('#conversionType')).toHaveValue(alias.type);
+    await page.locator('#inputData').fill(alias.input);
+    await page.locator('#convertBtn').click();
+    await expect(page.locator('#outputData')).not.toHaveValue('');
+    alias.check(await page.locator('#outputData').inputValue());
+  });
+}
+
+const CODE_ALIASES = [
+  { slug: 'sql-formatter', language: 'sql', mode: 'beautify', input: 'select a from t where b=1', expected: 'SELECT\n    a\nFROM\n    t\nWHERE\n    b = 1' },
+  { slug: 'html-formatter', language: 'html', mode: 'beautify', input: '<div><p>Hi</p></div>', expected: /<div>\n\s+<p>Hi<\/p>\n<\/div>/ },
+  { slug: 'css-minifier', language: 'css', mode: 'minify', input: 'body {\n  color: red;\n}\n', expected: 'body{color:red}' },
+  // Terser comes from the CDN, so only the starting state is checked here
+  { slug: 'js-minifier', language: 'javascript', mode: 'minify' },
+];
+
+for (const alias of CODE_ALIASES) {
+  test(`${alias.slug} starts the code formatter in ${alias.language} ${alias.mode}`, async ({ page }) => {
+    await openTool(page, alias.slug);
+    await expect(page.locator('#codeLanguage')).toHaveValue(alias.language);
+    await expect(page.locator(alias.mode === 'minify' ? '#modeMinify' : '#modeBeautify')).toBeChecked();
+    if (alias.input) {
+      await page.locator('#inputCode').fill(alias.input);
+      await page.locator('#formatBtn').click();
+      await expect(page.locator('#outputCode')).toHaveValue(alias.expected);
+    }
+  });
+}
+
 test('the German unix timestamp page also starts in timestamp mode', async ({ page }) => {
   await openTool(page, 'de/unix-timestamp-konverter');
   await expect(page.locator('#conversionType')).toHaveValue('timestampToDate');

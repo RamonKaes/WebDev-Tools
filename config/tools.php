@@ -98,6 +98,90 @@ return [
     'hasFeaturesSection' => true
   ],
 
+  'sqlFormatter' => [
+    'id' => 'sqlFormatter',
+    'slug' => 'sql-formatter',
+    'slugs' => [
+      'en' => 'sql-formatter',
+      'de' => 'sql-formatierer',
+      'es' => 'formateador-sql',
+      'pt' => 'formatador-sql',
+      'fr' => 'formateur-sql',
+      'it' => 'formattatore-sql'
+    ],
+    'category' => 'formatters',
+    'icon' => 'bi-filetype-sql',
+    'jsModule' => 'tools/codeFormatterTool.js',
+    'module' => 'codeFormatterTool',
+    'preset' => ['language' => 'sql', 'mode' => 'beautify'],
+    'features' => ['sql-beautify', 'sql-minify', 'indentation'],
+    'seoTemplate' => 'default',
+    'hasFeaturesSection' => true
+  ],
+
+  'htmlFormatter' => [
+    'id' => 'htmlFormatter',
+    'slug' => 'html-formatter',
+    'slugs' => [
+      'en' => 'html-formatter',
+      'de' => 'html-formatierer',
+      'es' => 'formateador-html',
+      'pt' => 'formatador-html',
+      'fr' => 'formateur-html',
+      'it' => 'formattatore-html'
+    ],
+    'category' => 'formatters',
+    'icon' => 'bi-filetype-html',
+    'jsModule' => 'tools/codeFormatterTool.js',
+    'module' => 'codeFormatterTool',
+    'preset' => ['language' => 'html', 'mode' => 'beautify'],
+    'features' => ['html-beautify', 'html-minify', 'indentation'],
+    'seoTemplate' => 'default',
+    'hasFeaturesSection' => true
+  ],
+
+  'cssMinifier' => [
+    'id' => 'cssMinifier',
+    'slug' => 'css-minifier',
+    'slugs' => [
+      'en' => 'css-minifier',
+      'de' => 'css-minifier',
+      'es' => 'minificador-css',
+      'pt' => 'minificador-css',
+      'fr' => 'minificateur-css',
+      'it' => 'minificatore-css'
+    ],
+    'category' => 'formatters',
+    'icon' => 'bi-filetype-css',
+    'jsModule' => 'tools/codeFormatterTool.js',
+    'module' => 'codeFormatterTool',
+    'preset' => ['language' => 'css', 'mode' => 'minify'],
+    'features' => ['css-minify', 'css-beautify'],
+    'seoTemplate' => 'default',
+    'hasFeaturesSection' => true
+  ],
+
+  'jsMinifier' => [
+    'id' => 'jsMinifier',
+    'slug' => 'js-minifier',
+    'slugs' => [
+      'en' => 'js-minifier',
+      'de' => 'js-minifier',
+      'es' => 'minificador-js',
+      'pt' => 'minificador-js',
+      'fr' => 'minificateur-js',
+      'it' => 'minificatore-js'
+    ],
+    'category' => 'formatters',
+    'icon' => 'bi-filetype-js',
+    'jsModule' => 'tools/codeFormatterTool.js',
+    'module' => 'codeFormatterTool',
+    'preset' => ['language' => 'javascript', 'mode' => 'minify'],
+    'features' => ['js-minify-terser', 'js-beautify'],
+    'seoTemplate' => 'default',
+    'hasFeaturesSection' => true
+  ],
+
   'pxToRemConverter' => [
     'id' => 'pxToRemConverter',
     'slug' => 'px-to-rem-converter',
@@ -156,6 +240,69 @@ return [
     'module' => 'dataConverterTool',
     'preset' => ['conversionType' => 'timestampToDate'],
     'features' => ['timestamp-to-date', 'date-to-timestamp', 'seconds-and-milliseconds', 'current-timestamp'],
+    'seoTemplate' => 'default',
+    'hasFeaturesSection' => true
+  ],
+
+  'csvToJsonConverter' => [
+    'id' => 'csvToJsonConverter',
+    'slug' => 'csv-to-json',
+    'slugs' => [
+      'en' => 'csv-to-json',
+      'de' => 'csv-zu-json',
+      'es' => 'csv-a-json',
+      'pt' => 'csv-para-json',
+      'fr' => 'csv-en-json',
+      'it' => 'csv-in-json'
+    ],
+    'category' => 'converters',
+    'icon' => 'bi-filetype-csv',
+    'jsModule' => 'tools/dataConverterTool.js',
+    'module' => 'dataConverterTool',
+    'preset' => ['conversionType' => 'csvToJson'],
+    'features' => ['csv-to-json', 'delimiter-options', 'header-row', 'json-to-csv'],
+    'seoTemplate' => 'default',
+    'hasFeaturesSection' => true
+  ],
+
+  'jsonYamlConverter' => [
+    'id' => 'jsonYamlConverter',
+    'slug' => 'json-yaml-converter',
+    'slugs' => [
+      'en' => 'json-yaml-converter',
+      'de' => 'json-yaml-konverter',
+      'es' => 'conversor-json-yaml',
+      'pt' => 'conversor-json-yaml',
+      'fr' => 'convertisseur-json-yaml',
+      'it' => 'convertitore-json-yaml'
+    ],
+    'category' => 'converters',
+    'icon' => 'bi-filetype-yml',
+    'jsModule' => 'tools/dataConverterTool.js',
+    'module' => 'dataConverterTool',
+    'preset' => ['conversionType' => 'jsonToYaml'],
+    'features' => ['json-to-yaml', 'yaml-to-json', 'indentation'],
+    'seoTemplate' => 'default',
+    'hasFeaturesSection' => true
+  ],
+
+  'xmlToJsonConverter' => [
+    'id' => 'xmlToJsonConverter',
+    'slug' => 'xml-to-json',
+    'slugs' => [
+      'en' => 'xml-to-json',
+      'de' => 'xml-zu-json',
+      'es' => 'xml-a-json',
+      'pt' => 'xml-para-json',
+      'fr' => 'xml-en-json',
+      'it' => 'xml-in-json'
+    ],
+    'category' => 'converters',
+    'icon' => 'bi-filetype-xml',
+    'jsModule' => 'tools/dataConverterTool.js',
+    'module' => 'dataConverterTool',
+    'preset' => ['conversionType' => 'xmlToJson'],
+    'features' => ['xml-to-json', 'attributes', 'json-to-xml'],
     'seoTemplate' => 'default',
     'hasFeaturesSection' => true
   ],

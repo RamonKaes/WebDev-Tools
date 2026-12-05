@@ -157,7 +157,8 @@ for tool_dir in uuid-generator password-generator hash-generator base64-encoder-
                 html-entity-encoder-decoder jwt-decoder punycode-converter string-escaper \
                 regex-tester px-to-rem-converter aspect-ratio-calculator lorem-ipsum \
                 qr-code-generator sri-generator character-reference emoji-reference \
-                unix-timestamp-converter; do
+                unix-timestamp-converter csv-to-json json-yaml-converter xml-to-json \
+                sql-formatter html-formatter css-minifier js-minifier; do
   [ -d "$tool_dir" ] && cp -r "$tool_dir" "$DIST_DIR/"
 done
 

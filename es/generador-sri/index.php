@@ -39,4 +39,41 @@ $usefulResources = [
     ],
 ];
 
+$additionalSections = [
+    [
+        'title'   => '¿Qué es Subresource Integrity?',
+        'icon'    => 'info-circle',
+        'content' => <<<HTML
+<p>
+  <strong>Subresource Integrity (SRI)</strong> es una función de seguridad que permite al navegador
+  comprobar que un recurso cargado desde una CDN o un servidor de terceros no ha sido manipulado.
+  Al incluir un script o una hoja de estilos externa, el navegador calcula su hash y lo compara con el
+  valor indicado en el atributo <code>integrity</code>: si no coinciden, el recurso se bloquea.
+</p>
+<p>
+  SRI es especialmente importante para recursos servidos por una CDN, sobre cuyo servidor no tienes
+  ningún control. Aunque la CDN se viera comprometida y sirviera un archivo malicioso, SRI impediría que se ejecutara.
+</p>
+<pre class="bg-body-secondary p-3 rounded"><code>&lt;script src="https://cdn.example.com/lib.min.js"
+        integrity="sha384-abc123..."
+        crossorigin="anonymous"&gt;&lt;/script&gt;</code></pre>
+HTML,
+    ],
+    [
+        'title'   => '¿Qué algoritmo debo usar?',
+        'icon'    => 'shield-check',
+        'content' => <<<HTML
+<ul>
+  <li><strong>SHA-384</strong>: recomendado. Seguridad sólida, amplio soporte y la opción habitual para recursos de CDN.</li>
+  <li><strong>SHA-512</strong>: máxima seguridad, para cuando necesitas el mayor nivel de garantía de integridad.</li>
+  <li><strong>SHA-256</strong>: compatible, aunque para proyectos nuevos se prefiere SHA-384 o superior.</li>
+</ul>
+<p>
+  Puedes indicar varios hashes en un mismo atributo <code>integrity</code>, separados por espacios.
+  El navegador usa el algoritmo más fuerte que admita.
+</p>
+HTML,
+    ],
+];
+
 include __DIR__ . '/../../partials/tool-base.php';

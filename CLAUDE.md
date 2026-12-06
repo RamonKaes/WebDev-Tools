@@ -1,6 +1,7 @@
 # CLAUDE.md – WebDev-Tools
 
 market: worldwide
+status: live — https://webdev-tools.info/. Production is changed only on explicit request; full check before any deploy.
 
 Privacyfirst Developer-Toolbox. Alle Operationen laufen **client-side im Browser** — kein Server-State, keine Datenübertragung.
 

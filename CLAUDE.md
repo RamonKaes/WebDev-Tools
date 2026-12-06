@@ -23,6 +23,14 @@ php config/generate-manifest.php    # Nach neuem Tool und nach Änderungen an JS
 php config/generate-sitemaps.php    # Nach neuem Tool ausführen
 ```
 
+**Teststufen** (globaler Skill `test-tiers`):
+- **Beim Arbeiten:** nur die betroffene Suite, z. B. `npx jest tests/unit/<tool>.test.js`
+- **Vor jedem Commit:** `npm run lint` und die Jest-Suiten der geänderten Tools
+- **Vor Push oder Deploy (die CI-Kette):** `npm run lint && npm run test:coverage && node build-tools/check-i18n.js && bash build.sh && npm run test:browser`
+- **Deploy** (`npm run deploy`) nur auf ausdrückliche Anweisung; die Seite ist live.
+
+**Commit-Stil:** englisch, Imperativ, ohne Präfix (z. B. „Add seven alias pages, nest aliases in sidebar“); Dependabot-PRs behalten ihr eigenes Format.
+
 ---
 
 ## Projektstruktur

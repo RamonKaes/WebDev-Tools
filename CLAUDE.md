@@ -1,5 +1,7 @@
 # CLAUDE.md – WebDev-Tools
 
+market: worldwide
+
 Privacyfirst Developer-Toolbox. Alle Operationen laufen **client-side im Browser** — kein Server-State, keine Datenübertragung.
 
 ---

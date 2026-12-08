@@ -1,5 +1,8 @@
 # CLAUDE.md – WebDev-Tools
 
+market: worldwide
+status: live — https://webdev-tools.info/. Production is changed only on explicit request; full check before any deploy.
+
 Privacyfirst Developer-Toolbox. Alle Operationen laufen **client-side im Browser** — kein Server-State, keine Datenübertragung.
 
 ---
@@ -19,6 +22,14 @@ npm run verify:prod             # Live-Seite gegen dist/ prüfen (nur lesend)
 php config/generate-manifest.php    # Nach neuem Tool und nach Änderungen an JS/i18n (Version = Inhalts-Hash, CI prüft)
 php config/generate-sitemaps.php    # Nach neuem Tool ausführen
 ```
+
+**Teststufen** (globaler Skill `test-tiers`):
+- **Beim Arbeiten:** nur die betroffene Suite, z. B. `npx jest tests/unit/<tool>.test.js`
+- **Vor jedem Commit:** `npm run lint` und die Jest-Suiten der geänderten Tools
+- **Vor Push oder Deploy (die CI-Kette):** `npm run lint && npm run test:coverage && node build-tools/check-i18n.js && bash build.sh && npm run test:browser`
+- **Deploy** (`npm run deploy`) nur auf ausdrückliche Anweisung; die Seite ist live.
+
+**Commit-Stil:** englisch, Imperativ, ohne Präfix (z. B. „Add seven alias pages, nest aliases in sidebar“); Dependabot-PRs behalten ihr eigenes Format.
 
 ---
 
